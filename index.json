@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "hash": "aa998e5c07ffc2bf0f0979e9cf15403708a71cf78c10063cc040b68d36b5dffa",
+  "hash": "e7034664ed0e924b08eae291c548aa799e13c36b032770032d838e7a14ce2a06",
   "baseProviders": [
     {
       "id": "anthropic-compatible",
@@ -1032,12 +1032,12 @@
     {
       "id": "obscurify:deepseek-v4-flash",
       "url": "profiles/obscurify/deepseek-v4-flash.json",
-      "hash": "78dea52b31187dda6ec1d1b492332daef64844dadbb346f625e4a0d781f53dd0"
+      "hash": "e41b1ad8b6ffc62743c34df03bb4a5fa173f4539920efd1799b2a860fb913169"
     },
     {
       "id": "obscurify:glm-53",
       "url": "profiles/obscurify/glm-53.json",
-      "hash": "30df5871c90b4ea29f3ce3bcdb5776cea70b128eaba62083112c2e5daea75679"
+      "hash": "9e1257d47fd50cc1f1c68277be9a3e6d5e1d434651c8dc9e86281ba1cf087d79"
     },
     {
       "id": "obscurify:openai-compatible",

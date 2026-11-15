@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "hash": "aa998e5c07ffc2bf0f0979e9cf15403708a71cf78c10063cc040b68d36b5dffa",
+  "hash": "e7034664ed0e924b08eae291c548aa799e13c36b032770032d838e7a14ce2a06",
   "baseProviders": {
     "anthropic-compatible": {
       "id": "anthropic-compatible",
@@ -30437,7 +30437,7 @@
       ],
       "sourceUrls": [
         "https://obscurify.ai/v1/models",
-        "https://obscurify.ai/model_cards"
+        "https://obscurify.ai/models"
       ],
       "limits": {
         "known": true,
@@ -30523,7 +30523,7 @@
       ],
       "sourceUrls": [
         "https://obscurify.ai/v1/models",
-        "https://obscurify.ai/model_cards"
+        "https://obscurify.ai/models"
       ],
       "limits": {
         "known": true,
@@ -52987,8 +52987,8 @@
     "neuralwatt:openai-compatible": "54f4863da2cb63d76cd1ea3a646c38e4e2e3970d475dc2498d92ef6a92eafd93",
     "neuralwatt:qwen35-397b": "cad358c5ac4a5d5492b2ec3aa3b5e388fed6b42cd4faf9e7a174ee8718e9be9d",
     "neuralwatt:qwen36-35b": "14359a100860889882bca101e578b8f91e29cb961b9165f9879f9074b3363a34",
-    "obscurify:deepseek-v4-flash": "78dea52b31187dda6ec1d1b492332daef64844dadbb346f625e4a0d781f53dd0",
-    "obscurify:glm-53": "30df5871c90b4ea29f3ce3bcdb5776cea70b128eaba62083112c2e5daea75679",
+    "obscurify:deepseek-v4-flash": "e41b1ad8b6ffc62743c34df03bb4a5fa173f4539920efd1799b2a860fb913169",
+    "obscurify:glm-53": "9e1257d47fd50cc1f1c68277be9a3e6d5e1d434651c8dc9e86281ba1cf087d79",
     "obscurify:openai-compatible": "c64b24fde0a7a90bf45984db808853d7d9211a86f7f20640b8f8b35b2dae007a",
     "ollama:openai-compatible-local": "626020e05a68a54259f794002ab4672b4c2258f9bb934f7c3fd8e4ab3438983f",
     "ollama-cloud:deepseek-v4-flash": "c53c9d5957cab802ade4d7b03ef2e61c6ff46b4c9e1f339bb724b94fc6a6062a",
