@@ -68,7 +68,7 @@
   ],
   "sourceUrls": [
     "https://obscurify.ai/v1/models",
-    "https://obscurify.ai/model_cards"
+    "https://obscurify.ai/models"
   ],
   "limits": {
     "known": true,
