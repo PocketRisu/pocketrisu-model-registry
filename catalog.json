@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "hash": "a76af7476d2f866c544439f7fd8fdad6ea83c2083d1a95c03129d0e8f8fac87a",
+  "hash": "918d2ef1363fae22761f835f6cf31f0377e30009cfbb5b43442c6ce8877838f3",
   "baseProviders": {
     "anthropic-compatible": {
       "id": "anthropic-compatible",
@@ -7994,8 +7994,8 @@
     },
     "anthropic:opus-45": {
       "id": "anthropic:opus-45",
-      "version": 2,
-      "updatedAt": 1792577393000,
+      "version": 3,
+      "updatedAt": 1797075345920,
       "displayName": "Claude Opus 4.5",
       "displayNameI18n": {
         "ko": "Claude Opus 4.5"
@@ -8270,8 +8270,11 @@
         ]
       },
       "recommendedTokenizer": "claude",
-      "profileStatus": "outdated",
-      "statusReason": "Below the current Claude 4.6 threshold; superseded by a newer release."
+      "profileStatus": "deprecated",
+      "statusReason": "Claude Opus 4.5 is deprecated and retires on January 22, 2027. Migrate to Claude Opus 5.5.",
+      "statusSourceUrls": [
+        "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+      ]
     },
     "anthropic:opus-46": {
       "id": "anthropic:opus-46",
@@ -13862,8 +13865,8 @@
     },
     "deepseek:v41-flash-thinking": {
       "id": "deepseek:v41-flash-thinking",
-      "version": 1,
-      "updatedAt": 1790150564289,
+      "version": 2,
+      "updatedAt": 1797075345920,
       "displayName": "DeepSeek V4.1 Flash (Thinking)",
       "displayNameI18n": {
         "ko": "DeepSeek V4.1 Flash (Thinking)"
@@ -14190,6 +14193,7 @@
       "capabilities": [
         "streaming",
         "reasoning",
+        "vision",
         "tools",
         "json"
       ],
@@ -14211,8 +14215,8 @@
     },
     "deepseek:v41-flash": {
       "id": "deepseek:v41-flash",
-      "version": 1,
-      "updatedAt": 1790150564289,
+      "version": 2,
+      "updatedAt": 1797075345920,
       "displayName": "DeepSeek V4.1 Flash",
       "displayNameI18n": {
         "ko": "DeepSeek V4.1 Flash"
@@ -14495,6 +14499,7 @@
       },
       "capabilities": [
         "streaming",
+        "vision",
         "tools",
         "json"
       ],
@@ -19031,7 +19036,7 @@
     },
     "google:gemini-4-argon": {
       "id": "google:gemini-4-argon",
-      "version": 2,
+      "version": 3,
       "displayName": "Gemini 4 Argon",
       "displayNameI18n": {
         "ko": "Gemini 4 Argon"
@@ -19049,7 +19054,7 @@
       ],
       "sortOrder": 295,
       "modelId": "gemini-4-argon",
-      "updatedAt": 1795078641125,
+      "updatedAt": 1797075345920,
       "endpoint": {
         "kind": "static",
         "url": "https://generativelanguage.googleapis.com/v1beta/models"
@@ -19359,7 +19364,11 @@
         ]
       },
       "recommendedTokenizer": "gemma",
-      "profileStatus": "current"
+      "profileStatus": "deprecated",
+      "statusReason": "Google deprecated Gemini 4 Argon. From December 15, 2026, Gemini API requests automatically route to Gemini 4 Carbon.",
+      "statusSourceUrls": [
+        "https://aistudio.google.com/docs/deprecations#gemini-4-models"
+      ]
     },
     "google:gemini-4-carbon": {
       "id": "google:gemini-4-carbon",
@@ -24265,6 +24274,97 @@
       "recommendedTokenizer": "tik",
       "profileStatus": "current"
     },
+    "llmgateway:glm-54": {
+      "id": "llmgateway:glm-54",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "GLM 5.4",
+      "displayNameI18n": {
+        "ko": "GLM 5.4"
+      },
+      "providerBaseId": "llmgateway",
+      "description": "GLM 5.4 via LLM Gateway (glm-5.4).",
+      "descriptionI18n": {
+        "ko": "GLM 5.4 (LLM Gateway, glm-5.4)."
+      },
+      "tags": [
+        "llmgateway",
+        "glm"
+      ],
+      "sortOrder": 609,
+      "modelId": "glm-5.4",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://api.llmgateway.io/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning_effort"
+          },
+          "enum": [
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ]
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": [
+          {
+            "key": "reasoning_effort",
+            "widget": "combobox",
+            "visibility": "basic",
+            "group": "generation",
+            "order": 8
+          }
+        ]
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://docs.llmgateway.io/",
+        "https://api.llmgateway.io/v1/models",
+        "https://github.com/theopenco/llmgateway",
+        "https://docs.llmgateway.io/features/reasoning"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 131072,
+        "sourceUrls": [
+          "https://api.llmgateway.io/v1/models"
+        ]
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
     "llmgateway:gpt-55": {
       "id": "llmgateway:gpt-55",
       "version": 1,
@@ -24936,6 +25036,147 @@
       "recommendedTokenizer": "tik",
       "profileStatus": "current"
     },
+    "llmgateway:gpt-63-astra": {
+      "id": "llmgateway:gpt-63-astra",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "GPT-6.3 Astra",
+      "displayNameI18n": {
+        "ko": "GPT-6.3 Astra"
+      },
+      "providerBaseId": "llmgateway",
+      "description": "GPT-6.3 Astra via LLM Gateway (gpt-6.3-astra).",
+      "descriptionI18n": {
+        "ko": "GPT-6.3 Astra (LLM Gateway, gpt-6.3-astra)."
+      },
+      "tags": [
+        "llmgateway",
+        "openai"
+      ],
+      "sortOrder": 608,
+      "modelId": "gpt-6.3-astra",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://api.llmgateway.io/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning_effort"
+          },
+          "enum": [
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ]
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": [
+          {
+            "key": "reasoning_effort",
+            "widget": "combobox",
+            "visibility": "basic",
+            "group": "generation",
+            "order": 8
+          },
+          {
+            "key": "temperature",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 1
+          },
+          {
+            "key": "top_p",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 3
+          },
+          {
+            "key": "frequency_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 4
+          },
+          {
+            "key": "presence_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 5
+          },
+          {
+            "key": "stop",
+            "widget": "string-array",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 6
+          },
+          {
+            "key": "seed",
+            "widget": "number-input",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 7
+          }
+        ]
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://docs.llmgateway.io/",
+        "https://api.llmgateway.io/v1/models",
+        "https://github.com/theopenco/llmgateway",
+        "https://docs.llmgateway.io/features/reasoning"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "sourceUrls": [
+          "https://api.llmgateway.io/v1/models"
+        ]
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
     "llmgateway:grok-45": {
       "id": "llmgateway:grok-45",
       "version": 1,
@@ -25115,6 +25356,101 @@
         "notesI18n": {
           "ko": "컨텍스트 길이는 LLM Gateway의 GET /v1/models 기준. 게이트웨이는 모델별 최대 출력 토큰 한도를 노출하지 않습니다."
         }
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
+    "llmgateway:kimi-k31-pro": {
+      "id": "llmgateway:kimi-k31-pro",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "Kimi K3.1 Pro",
+      "displayNameI18n": {
+        "ko": "Kimi K3.1 Pro"
+      },
+      "providerBaseId": "llmgateway",
+      "description": "Kimi K3.1 Pro via LLM Gateway (kimi-k3.1-pro).",
+      "descriptionI18n": {
+        "ko": "Kimi K3.1 Pro (LLM Gateway, kimi-k3.1-pro)."
+      },
+      "tags": [
+        "llmgateway",
+        "kimi"
+      ],
+      "sortOrder": 612,
+      "modelId": "kimi-k3.1-pro",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://api.llmgateway.io/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning_effort"
+          },
+          "enum": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ]
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": [
+          {
+            "key": "reasoning_effort",
+            "widget": "combobox",
+            "visibility": "basic",
+            "group": "generation",
+            "order": 8
+          }
+        ]
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://docs.llmgateway.io/",
+        "https://api.llmgateway.io/v1/models",
+        "https://github.com/theopenco/llmgateway",
+        "https://docs.llmgateway.io/features/reasoning"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 1048576,
+        "sourceUrls": [
+          "https://api.llmgateway.io/v1/models"
+        ]
       },
       "recommendedTokenizer": "tik",
       "profileStatus": "current"
@@ -25345,6 +25681,192 @@
         "notesI18n": {
           "ko": "컨텍스트 길이는 LLM Gateway의 GET /v1/models 기준. 게이트웨이는 모델별 최대 출력 토큰 한도를 노출하지 않습니다."
         }
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
+    "llmgateway:qwen4-35b-a3b": {
+      "id": "llmgateway:qwen4-35b-a3b",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "Qwen4 35B A3B",
+      "displayNameI18n": {
+        "ko": "Qwen4 35B A3B"
+      },
+      "providerBaseId": "llmgateway",
+      "description": "Qwen4 35B A3B via LLM Gateway (qwen4-35b-a3b).",
+      "descriptionI18n": {
+        "ko": "Qwen4 35B A3B (LLM Gateway, qwen4-35b-a3b)."
+      },
+      "tags": [
+        "llmgateway",
+        "qwen"
+      ],
+      "sortOrder": 611,
+      "modelId": "qwen4-35b-a3b",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://api.llmgateway.io/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning_effort"
+          },
+          "enum": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra High"
+            }
+          ]
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": [
+          {
+            "key": "reasoning_effort",
+            "widget": "combobox",
+            "visibility": "basic",
+            "group": "generation",
+            "order": 8
+          }
+        ]
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://docs.llmgateway.io/",
+        "https://api.llmgateway.io/v1/models",
+        "https://github.com/theopenco/llmgateway",
+        "https://docs.llmgateway.io/features/reasoning"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 131072,
+        "sourceUrls": [
+          "https://api.llmgateway.io/v1/models"
+        ]
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
+    "llmgateway:qwen4-max": {
+      "id": "llmgateway:qwen4-max",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "Qwen4 Max",
+      "displayNameI18n": {
+        "ko": "Qwen4 Max"
+      },
+      "providerBaseId": "llmgateway",
+      "description": "Qwen4 Max via LLM Gateway (qwen4-max).",
+      "descriptionI18n": {
+        "ko": "Qwen4 Max (LLM Gateway, qwen4-max)."
+      },
+      "tags": [
+        "llmgateway",
+        "qwen"
+      ],
+      "sortOrder": 610,
+      "modelId": "qwen4-max",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://api.llmgateway.io/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning_effort"
+          },
+          "enum": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            }
+          ]
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": [
+          {
+            "key": "reasoning_effort",
+            "widget": "combobox",
+            "visibility": "basic",
+            "group": "generation",
+            "order": 8
+          }
+        ]
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://docs.llmgateway.io/",
+        "https://api.llmgateway.io/v1/models",
+        "https://github.com/theopenco/llmgateway",
+        "https://docs.llmgateway.io/features/reasoning"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": 131072,
+        "sourceUrls": [
+          "https://api.llmgateway.io/v1/models"
+        ]
       },
       "recommendedTokenizer": "tik",
       "profileStatus": "current"
@@ -25812,23 +26334,23 @@
     },
     "nanogpt:deepseek-v4-pro": {
       "id": "nanogpt:deepseek-v4-pro",
-      "version": 1,
-      "updatedAt": 1781103554581,
+      "version": 2,
+      "updatedAt": 1797075345920,
       "displayName": "DeepSeek V4 Pro",
       "displayNameI18n": {
         "ko": "DeepSeek V4 Pro"
       },
       "providerBaseId": "nanogpt",
-      "description": "DeepSeek V4 Pro via NanoGPT (deepseek/deepseek-v4-pro).",
+      "description": "DeepSeek V4 Pro via NanoGPT (deepseek/deepseek-v4-pro-0813).",
       "descriptionI18n": {
-        "ko": "DeepSeek V4 Pro (NanoGPT, deepseek/deepseek-v4-pro)."
+        "ko": "DeepSeek V4 Pro (NanoGPT, deepseek/deepseek-v4-pro-0813)."
       },
       "tags": [
         "nanogpt",
         "deepseek"
       ],
       "sortOrder": 529,
-      "modelId": "deepseek/deepseek-v4-pro",
+      "modelId": "deepseek/deepseek-v4-pro-0813",
       "endpoint": {
         "kind": "static",
         "url": "https://nano-gpt.com/api/v1/chat/completions"
@@ -25840,7 +26362,55 @@
         ]
       },
       "defaults": {},
-      "schema": [],
+      "schema": [
+        {
+          "key": "modelId",
+          "type": "string",
+          "label": "Model ID",
+          "description": "If an existing preset still uses deepseek/deepseek-v4-pro, select deepseek/deepseek-v4-pro-0813.",
+          "required": true,
+          "mapsTo": {
+            "target": "body",
+            "path": "model"
+          },
+          "descriptionI18n": {
+            "ko": "기존 프리셋에 deepseek/deepseek-v4-pro 값이 남아 있으면 deepseek/deepseek-v4-pro-0813 값을 선택하세요."
+          },
+          "enum": [
+            {
+              "value": "deepseek/deepseek-v4-pro-0813",
+              "label": "deepseek/deepseek-v4-pro-0813"
+            }
+          ]
+        },
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "enum": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning_effort"
+          }
+        }
+      ],
       "uiSchema": {
         "groups": [],
         "fields": []
@@ -25852,20 +26422,16 @@
         "json"
       ],
       "sourceUrls": [
-        "https://nano-gpt.com/api/v1/models",
+        "https://nano-gpt.com/api/v1/models?detailed=true",
         "https://nano-gpt.com/docs"
       ],
       "limits": {
         "known": true,
         "contextWindowTokens": 1048576,
-        "notes": "Native model spec; NanoGPT does not expose per-model limits via /api/v1/models.",
-        "notesI18n": {
-          "ko": "모델 자체 스펙 기준. NanoGPT는 /api/v1/models로 모델별 한도를 노출하지 않습니다."
-        },
+        "maxOutputTokens": 384000,
         "sourceUrls": [
-          "https://nano-gpt.com/api/v1/models"
-        ],
-        "maxOutputTokens": 384000
+          "https://nano-gpt.com/api/v1/models?detailed=true"
+        ]
       },
       "recommendedTokenizer": "deepseek",
       "profileStatus": "current"
@@ -26389,6 +26955,150 @@
       "recommendedTokenizer": "gemma",
       "profileStatus": "current"
     },
+    "nanogpt:gemini-4-neon": {
+      "id": "nanogpt:gemini-4-neon",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "Gemini 4 Neon",
+      "displayNameI18n": {
+        "ko": "Gemini 4 Neon"
+      },
+      "providerBaseId": "nanogpt",
+      "description": "Gemini 4 Neon via NanoGPT (google/gemini-4-neon).",
+      "descriptionI18n": {
+        "ko": "Gemini 4 Neon (NanoGPT, google/gemini-4-neon)."
+      },
+      "tags": [
+        "nanogpt",
+        "gemini"
+      ],
+      "sortOrder": 561,
+      "modelId": "google/gemini-4-neon",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://nano-gpt.com/api/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "enum": [
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra High"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning_effort"
+          }
+        },
+        {
+          "key": "max_tokens",
+          "type": "integer",
+          "label": "Max Tokens",
+          "min": 1,
+          "mapsTo": {
+            "target": "body",
+            "path": "max_tokens"
+          },
+          "default": 4096,
+          "max": 8192
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": [
+          {
+            "key": "temperature",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 1
+          },
+          {
+            "key": "top_p",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 3
+          },
+          {
+            "key": "frequency_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 4
+          },
+          {
+            "key": "presence_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 5
+          },
+          {
+            "key": "stop",
+            "widget": "string-array",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 6
+          },
+          {
+            "key": "seed",
+            "widget": "number-input",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 7
+          }
+        ]
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://nano-gpt.com/api/v1/models?detailed=true",
+        "https://nano-gpt.com/docs"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 983040,
+        "maxOutputTokens": 8192,
+        "sourceUrls": [
+          "https://nano-gpt.com/api/v1/models?detailed=true"
+        ],
+        "notes": "NanoGPT lists 65,536 output tokens, but its automatic route caps max_tokens at 8,192.",
+        "notesI18n": {
+          "ko": "NanoGPT의 모델 출력 한도는 65,536토큰이지만 자동 라우팅은 max_tokens를 8,192로 제한합니다."
+        }
+      },
+      "recommendedTokenizer": "gemma",
+      "profileStatus": "current"
+    },
     "nanogpt:gemma-4-31b": {
       "id": "nanogpt:gemma-4-31b",
       "version": 2,
@@ -26625,6 +27335,87 @@
           "https://nano-gpt.com/api/v1/models"
         ],
         "maxOutputTokens": 131072
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
+    "nanogpt:glm-54": {
+      "id": "nanogpt:glm-54",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "GLM 5.4",
+      "displayNameI18n": {
+        "ko": "GLM 5.4"
+      },
+      "providerBaseId": "nanogpt",
+      "description": "GLM 5.4 via NanoGPT (z-ai/glm-5.4).",
+      "descriptionI18n": {
+        "ko": "GLM 5.4 (NanoGPT, z-ai/glm-5.4)."
+      },
+      "tags": [
+        "nanogpt",
+        "glm"
+      ],
+      "sortOrder": 555,
+      "modelId": "z-ai/glm-5.4",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://nano-gpt.com/api/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "enum": [
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning_effort"
+          }
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": []
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://nano-gpt.com/api/v1/models?detailed=true",
+        "https://nano-gpt.com/docs"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 131072,
+        "sourceUrls": [
+          "https://nano-gpt.com/api/v1/models?detailed=true"
+        ]
       },
       "recommendedTokenizer": "tik",
       "profileStatus": "current"
@@ -27359,6 +28150,144 @@
       "recommendedTokenizer": "tik",
       "profileStatus": "current"
     },
+    "nanogpt:gpt-63-astra": {
+      "id": "nanogpt:gpt-63-astra",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "GPT-6.3 Astra",
+      "displayNameI18n": {
+        "ko": "GPT-6.3 Astra"
+      },
+      "providerBaseId": "nanogpt",
+      "description": "GPT-6.3 Astra via NanoGPT (openai/gpt-6.3-astra).",
+      "descriptionI18n": {
+        "ko": "GPT-6.3 Astra (NanoGPT, openai/gpt-6.3-astra)."
+      },
+      "tags": [
+        "nanogpt",
+        "openai",
+        "gpt",
+        "reasoning"
+      ],
+      "sortOrder": 554,
+      "modelId": "openai/gpt-6.3-astra",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://nano-gpt.com/api/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "enum": [
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning_effort"
+          }
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": [
+          {
+            "key": "temperature",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 1
+          },
+          {
+            "key": "top_p",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 3
+          },
+          {
+            "key": "frequency_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 4
+          },
+          {
+            "key": "presence_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 5
+          },
+          {
+            "key": "stop",
+            "widget": "string-array",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 6
+          },
+          {
+            "key": "seed",
+            "widget": "number-input",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 7
+          }
+        ]
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://nano-gpt.com/api/v1/models?detailed=true",
+        "https://nano-gpt.com/docs"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 922000,
+        "maxOutputTokens": 128000,
+        "sourceUrls": [
+          "https://nano-gpt.com/api/v1/models?detailed=true"
+        ],
+        "notes": "NanoGPT reports the input limit of 922,000 tokens for the 1,050,000-token window.",
+        "notesI18n": {
+          "ko": "전체 컨텍스트는 1,050,000토큰이며 NanoGPT가 표시하는 입력 한도는 922,000토큰입니다."
+        }
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
     "nanogpt:gpt-oss-120b": {
       "id": "nanogpt:gpt-oss-120b",
       "version": 1,
@@ -27660,6 +28589,86 @@
       "recommendedTokenizer": "tik",
       "profileStatus": "current"
     },
+    "nanogpt:kimi-k31-pro": {
+      "id": "nanogpt:kimi-k31-pro",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "Kimi K3.1 Pro",
+      "displayNameI18n": {
+        "ko": "Kimi K3.1 Pro"
+      },
+      "providerBaseId": "nanogpt",
+      "description": "Kimi K3.1 Pro via NanoGPT (moonshotai/kimi-k3.1-pro).",
+      "descriptionI18n": {
+        "ko": "Kimi K3.1 Pro (NanoGPT, moonshotai/kimi-k3.1-pro)."
+      },
+      "tags": [
+        "nanogpt",
+        "kimi"
+      ],
+      "sortOrder": 559,
+      "modelId": "moonshotai/kimi-k3.1-pro",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://nano-gpt.com/api/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "enum": [
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning_effort"
+          }
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": []
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://nano-gpt.com/api/v1/models?detailed=true",
+        "https://nano-gpt.com/docs"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1048576,
+        "sourceUrls": [
+          "https://nano-gpt.com/api/v1/models?detailed=true"
+        ]
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
     "nanogpt:minimax-m3": {
       "id": "nanogpt:minimax-m3",
       "version": 1,
@@ -27721,6 +28730,94 @@
       "recommendedTokenizer": "tik",
       "profileStatus": "current"
     },
+    "nanogpt:minimax-m4": {
+      "id": "nanogpt:minimax-m4",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "MiniMax M4",
+      "displayNameI18n": {
+        "ko": "MiniMax M4"
+      },
+      "providerBaseId": "nanogpt",
+      "description": "MiniMax M4 via NanoGPT (minimax/minimax-m4).",
+      "descriptionI18n": {
+        "ko": "MiniMax M4 (NanoGPT, minimax/minimax-m4)."
+      },
+      "tags": [
+        "nanogpt",
+        "minimax"
+      ],
+      "sortOrder": 556,
+      "modelId": "minimax/minimax-m4",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://nano-gpt.com/api/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "enum": [
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning_effort"
+          }
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": []
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools"
+      ],
+      "sourceUrls": [
+        "https://nano-gpt.com/api/v1/models?detailed=true",
+        "https://nano-gpt.com/docs"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": 524288,
+        "sourceUrls": [
+          "https://nano-gpt.com/api/v1/models?detailed=true"
+        ]
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
     "nanogpt:openai-compatible": {
       "id": "nanogpt:openai-compatible",
       "version": 1,
@@ -27765,23 +28862,23 @@
     },
     "nanogpt:qwen37-max": {
       "id": "nanogpt:qwen37-max",
-      "version": 1,
-      "updatedAt": 1784964727000,
+      "version": 2,
+      "updatedAt": 1797075345920,
       "displayName": "Qwen3.7 Max",
       "displayNameI18n": {
         "ko": "Qwen3.7 Max"
       },
       "providerBaseId": "nanogpt",
-      "description": "Qwen3.7 Max via NanoGPT (qwen3.7-max).",
+      "description": "Qwen3.7 Max via NanoGPT (qwen/qwen3.7-max).",
       "descriptionI18n": {
-        "ko": "Qwen3.7 Max (NanoGPT, qwen3.7-max)."
+        "ko": "Qwen3.7 Max (NanoGPT, qwen/qwen3.7-max)."
       },
       "tags": [
         "nanogpt",
         "qwen"
       ],
       "sortOrder": 538,
-      "modelId": "qwen3.7-max",
+      "modelId": "qwen/qwen3.7-max",
       "endpoint": {
         "kind": "static",
         "url": "https://nano-gpt.com/api/v1/chat/completions"
@@ -27793,7 +28890,47 @@
         ]
       },
       "defaults": {},
-      "schema": [],
+      "schema": [
+        {
+          "key": "modelId",
+          "type": "string",
+          "label": "Model ID",
+          "description": "If an existing preset still uses qwen3.7-max, select qwen/qwen3.7-max.",
+          "required": true,
+          "mapsTo": {
+            "target": "body",
+            "path": "model"
+          },
+          "descriptionI18n": {
+            "ko": "기존 프리셋에 qwen3.7-max 값이 남아 있으면 qwen/qwen3.7-max 값을 선택하세요."
+          },
+          "enum": [
+            {
+              "value": "qwen/qwen3.7-max",
+              "label": "qwen/qwen3.7-max"
+            }
+          ]
+        },
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "enum": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning_effort"
+          }
+        }
+      ],
       "uiSchema": {
         "groups": [],
         "fields": []
@@ -27801,47 +28938,42 @@
       "capabilities": [
         "streaming",
         "reasoning",
-        "tools",
-        "json"
+        "tools"
       ],
       "sourceUrls": [
-        "https://nano-gpt.com/api/v1/models",
+        "https://nano-gpt.com/api/v1/models?detailed=true",
         "https://nano-gpt.com/docs"
       ],
       "limits": {
         "known": true,
         "contextWindowTokens": 1000000,
-        "notes": "Native model spec; NanoGPT does not expose per-model limits via /api/v1/models.",
-        "notesI18n": {
-          "ko": "모델 자체 스펙 기준. NanoGPT는 /api/v1/models로 모델별 한도를 노출하지 않습니다."
-        },
+        "maxOutputTokens": 65536,
         "sourceUrls": [
-          "https://nano-gpt.com/api/v1/models"
-        ],
-        "maxOutputTokens": 65536
+          "https://nano-gpt.com/api/v1/models?detailed=true"
+        ]
       },
       "recommendedTokenizer": "tik",
       "profileStatus": "current"
     },
     "nanogpt:qwen37-plus": {
       "id": "nanogpt:qwen37-plus",
-      "version": 1,
-      "updatedAt": 1784964727000,
+      "version": 2,
+      "updatedAt": 1797075345920,
       "displayName": "Qwen3.7 Plus",
       "displayNameI18n": {
         "ko": "Qwen3.7 Plus"
       },
       "providerBaseId": "nanogpt",
-      "description": "Qwen3.7 Plus via NanoGPT (qwen3.7-plus).",
+      "description": "Qwen3.7 Plus via NanoGPT (qwen/qwen3.7-plus).",
       "descriptionI18n": {
-        "ko": "Qwen3.7 Plus (NanoGPT, qwen3.7-plus)."
+        "ko": "Qwen3.7 Plus (NanoGPT, qwen/qwen3.7-plus)."
       },
       "tags": [
         "nanogpt",
         "qwen"
       ],
       "sortOrder": 539,
-      "modelId": "qwen3.7-plus",
+      "modelId": "qwen/qwen3.7-plus",
       "endpoint": {
         "kind": "static",
         "url": "https://nano-gpt.com/api/v1/chat/completions"
@@ -27853,7 +28985,47 @@
         ]
       },
       "defaults": {},
-      "schema": [],
+      "schema": [
+        {
+          "key": "modelId",
+          "type": "string",
+          "label": "Model ID",
+          "description": "If an existing preset still uses qwen3.7-plus, select qwen/qwen3.7-plus.",
+          "required": true,
+          "mapsTo": {
+            "target": "body",
+            "path": "model"
+          },
+          "descriptionI18n": {
+            "ko": "기존 프리셋에 qwen3.7-plus 값이 남아 있으면 qwen/qwen3.7-plus 값을 선택하세요."
+          },
+          "enum": [
+            {
+              "value": "qwen/qwen3.7-plus",
+              "label": "qwen/qwen3.7-plus"
+            }
+          ]
+        },
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "enum": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning_effort"
+          }
+        }
+      ],
       "uiSchema": {
         "groups": [],
         "fields": []
@@ -27862,24 +29034,19 @@
         "streaming",
         "reasoning",
         "vision",
-        "tools",
-        "json"
+        "tools"
       ],
       "sourceUrls": [
-        "https://nano-gpt.com/api/v1/models",
+        "https://nano-gpt.com/api/v1/models?detailed=true",
         "https://nano-gpt.com/docs"
       ],
       "limits": {
         "known": true,
-        "contextWindowTokens": 1000000,
-        "notes": "Native model spec; NanoGPT does not expose per-model limits via /api/v1/models.",
-        "notesI18n": {
-          "ko": "모델 자체 스펙 기준. NanoGPT는 /api/v1/models로 모델별 한도를 노출하지 않습니다."
-        },
+        "contextWindowTokens": 991808,
+        "maxOutputTokens": 65536,
         "sourceUrls": [
-          "https://nano-gpt.com/api/v1/models"
-        ],
-        "maxOutputTokens": 65536
+          "https://nano-gpt.com/api/v1/models?detailed=true"
+        ]
       },
       "recommendedTokenizer": "tik",
       "profileStatus": "current"
@@ -28001,6 +29168,238 @@
           "https://nano-gpt.com/api/v1/models"
         ],
         "maxOutputTokens": 131072
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
+    "nanogpt:qwen4-35b-a3b": {
+      "id": "nanogpt:qwen4-35b-a3b",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "Qwen4 35B A3B",
+      "displayNameI18n": {
+        "ko": "Qwen4 35B A3B"
+      },
+      "providerBaseId": "nanogpt",
+      "description": "Qwen4 35B A3B via NanoGPT (qwen/qwen4-35b-a3b).",
+      "descriptionI18n": {
+        "ko": "Qwen4 35B A3B (NanoGPT, qwen/qwen4-35b-a3b)."
+      },
+      "tags": [
+        "nanogpt",
+        "qwen"
+      ],
+      "sortOrder": 558,
+      "modelId": "qwen/qwen4-35b-a3b",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://nano-gpt.com/api/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "enum": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning_effort"
+          }
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": []
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "tools"
+      ],
+      "sourceUrls": [
+        "https://nano-gpt.com/api/v1/models?detailed=true",
+        "https://nano-gpt.com/docs"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 32768,
+        "sourceUrls": [
+          "https://nano-gpt.com/api/v1/models?detailed=true"
+        ]
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
+    "nanogpt:qwen4-max": {
+      "id": "nanogpt:qwen4-max",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "Qwen4 Max",
+      "displayNameI18n": {
+        "ko": "Qwen4 Max"
+      },
+      "providerBaseId": "nanogpt",
+      "description": "Qwen4 Max via NanoGPT (qwen/qwen4-max).",
+      "descriptionI18n": {
+        "ko": "Qwen4 Max (NanoGPT, qwen/qwen4-max)."
+      },
+      "tags": [
+        "nanogpt",
+        "qwen"
+      ],
+      "sortOrder": 557,
+      "modelId": "qwen/qwen4-max",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://nano-gpt.com/api/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "enum": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra High"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning_effort"
+          }
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": []
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://nano-gpt.com/api/v1/models?detailed=true",
+        "https://nano-gpt.com/docs"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": 131072,
+        "sourceUrls": [
+          "https://nano-gpt.com/api/v1/models?detailed=true"
+        ]
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
+    "nanogpt:solar-mini-45": {
+      "id": "nanogpt:solar-mini-45",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "Solar Mini 4.5",
+      "displayNameI18n": {
+        "ko": "Solar Mini 4.5"
+      },
+      "providerBaseId": "nanogpt",
+      "description": "Solar Mini 4.5 via NanoGPT (upstage/solar-mini-4-5).",
+      "descriptionI18n": {
+        "ko": "Solar Mini 4.5 (NanoGPT, upstage/solar-mini-4-5)."
+      },
+      "tags": [
+        "nanogpt",
+        "upstage",
+        "solar"
+      ],
+      "sortOrder": 560,
+      "modelId": "upstage/solar-mini-4-5",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://nano-gpt.com/api/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [],
+      "uiSchema": {
+        "groups": [],
+        "fields": [
+          {
+            "key": "reasoning_effort",
+            "widget": "combobox",
+            "visibility": "hidden",
+            "group": "reasoning",
+            "order": 1
+          }
+        ]
+      },
+      "capabilities": [
+        "streaming",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://nano-gpt.com/api/v1/models?detailed=true",
+        "https://nano-gpt.com/docs"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 524288,
+        "maxOutputTokens": 131072,
+        "sourceUrls": [
+          "https://nano-gpt.com/api/v1/models?detailed=true"
+        ]
       },
       "recommendedTokenizer": "tik",
       "profileStatus": "current"
@@ -28422,6 +29821,94 @@
         "notesI18n": {
           "ko": "컨텍스트 길이는 NeuralWatt /v1/models 기준; max_output_tokens는 null로 보고됨."
         },
+        "sourceUrls": [
+          "https://api.neuralwatt.com/v1/models"
+        ]
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
+    "neuralwatt:kimi-k31-pro": {
+      "id": "neuralwatt:kimi-k31-pro",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "Kimi K3.1 Pro",
+      "displayNameI18n": {
+        "ko": "Kimi K3.1 Pro"
+      },
+      "providerBaseId": "neuralwatt",
+      "description": "Kimi K3.1 Pro via NeuralWatt (kimi-k3.1-pro).",
+      "descriptionI18n": {
+        "ko": "Kimi K3.1 Pro (NeuralWatt, kimi-k3.1-pro)."
+      },
+      "tags": [
+        "neuralwatt",
+        "kimi"
+      ],
+      "sortOrder": 549,
+      "modelId": "kimi-k3.1-pro",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://api.neuralwatt.com/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "enum": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning_effort"
+          }
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": []
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://api.neuralwatt.com/v1/models",
+        "https://portal.neuralwatt.com/models"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1048560,
         "sourceUrls": [
           "https://api.neuralwatt.com/v1/models"
         ]
@@ -29131,6 +30618,90 @@
       "recommendedTokenizer": "tik",
       "profileStatus": "current"
     },
+    "ollama-cloud:glm-54": {
+      "id": "ollama-cloud:glm-54",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "GLM 5.4",
+      "displayNameI18n": {
+        "ko": "GLM 5.4"
+      },
+      "providerBaseId": "ollama-cloud",
+      "description": "GLM 5.4 hosted on Ollama Cloud (glm-5.4:cloud).",
+      "descriptionI18n": {
+        "ko": "GLM 5.4 (Ollama Cloud, glm-5.4:cloud)."
+      },
+      "tags": [
+        "ollama",
+        "cloud",
+        "glm"
+      ],
+      "sortOrder": 615,
+      "modelId": "glm-5.4:cloud",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://ollama.com/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "enum": [
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning_effort"
+          }
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": []
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://ollama.com/v1/models",
+        "https://ollama.com/library/glm-5.4",
+        "https://docs.ollama.com/api/openai-compatibility"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 131072,
+        "sourceUrls": [
+          "https://ollama.com/library/glm-5.4",
+          "https://ollama.com/api/show"
+        ]
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
     "ollama-cloud:gpt-oss-120b": {
       "id": "ollama-cloud:gpt-oss-120b",
       "version": 1,
@@ -29374,6 +30945,97 @@
           "https://ollama.com/v1/models",
           "https://ollama.com/library/glm-5.2",
           "https://ollama.com/search?c=cloud"
+        ]
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
+    "ollama-cloud:kimi-k31-pro": {
+      "id": "ollama-cloud:kimi-k31-pro",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "Kimi K3.1 Pro",
+      "displayNameI18n": {
+        "ko": "Kimi K3.1 Pro"
+      },
+      "providerBaseId": "ollama-cloud",
+      "description": "Kimi K3.1 Pro hosted on Ollama Cloud (kimi-k3.1-pro:cloud).",
+      "descriptionI18n": {
+        "ko": "Kimi K3.1 Pro (Ollama Cloud, kimi-k3.1-pro:cloud)."
+      },
+      "tags": [
+        "ollama",
+        "cloud",
+        "kimi"
+      ],
+      "sortOrder": 616,
+      "modelId": "kimi-k3.1-pro:cloud",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://ollama.com/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "enum": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning_effort"
+          }
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": []
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://ollama.com/v1/models",
+        "https://ollama.com/library/kimi-k3.1-pro",
+        "https://docs.ollama.com/api/openai-compatibility"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1048576,
+        "sourceUrls": [
+          "https://ollama.com/library/kimi-k3.1-pro",
+          "https://ollama.com/api/show"
         ]
       },
       "recommendedTokenizer": "tik",
@@ -39037,6 +40699,333 @@
       "recommendedTokenizer": "tik",
       "profileStatus": "current"
     },
+    "openai:gpt-63-astra": {
+      "id": "openai:gpt-63-astra",
+      "version": 1,
+      "displayName": "OpenAI GPT-6.3 Astra",
+      "displayNameI18n": {
+        "ko": "OpenAI GPT-6.3 Astra"
+      },
+      "providerBaseId": "openai",
+      "description": "GPT-6.3 Astra via OpenAI Chat Completions.",
+      "descriptionI18n": {
+        "ko": "GPT-6.3 Astra (OpenAI Chat Completions)."
+      },
+      "tags": [
+        "openai",
+        "gpt",
+        "reasoning"
+      ],
+      "sortOrder": 87,
+      "modelId": "gpt-6.3-astra",
+      "updatedAt": 1797075345920,
+      "endpoint": {
+        "kind": "static",
+        "url": "https://api.openai.com/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "modelId",
+          "type": "string",
+          "label": "Model ID",
+          "description": "OpenAI model identifier.",
+          "required": true,
+          "enum": [
+            {
+              "value": "gpt-6.3-astra",
+              "label": "GPT-6.3 Astra"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "model"
+          },
+          "descriptionI18n": {
+            "ko": "OpenAI 모델 ID."
+          }
+        },
+        {
+          "key": "max_completion_tokens",
+          "type": "integer",
+          "label": "Max Completion Tokens",
+          "min": 1,
+          "max": 128000,
+          "mapsTo": {
+            "target": "body",
+            "path": "max_completion_tokens"
+          },
+          "default": 8192
+        },
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "enum": [
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra high"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning_effort"
+          },
+          "description": "GPT-6.3 Astra always reasons; \"none\" is not accepted.",
+          "descriptionI18n": {
+            "ko": "GPT-6.3 Astra는 항상 추론합니다. \"none\"은 허용되지 않습니다."
+          }
+        },
+        {
+          "key": "verbosity",
+          "type": "string",
+          "label": "Verbosity",
+          "enum": [
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "verbosity"
+          }
+        },
+        {
+          "key": "service_tier",
+          "type": "string",
+          "label": "Service Tier",
+          "enum": [
+            {
+              "value": "auto",
+              "label": "Auto"
+            },
+            {
+              "value": "default",
+              "label": "Default"
+            },
+            {
+              "value": "fast",
+              "label": "Fast"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "service_tier"
+          }
+        },
+        {
+          "key": "response_format",
+          "type": "string",
+          "label": "Response Format",
+          "enum": [
+            {
+              "value": "text",
+              "label": "Text"
+            },
+            {
+              "value": "json_object",
+              "label": "JSON object"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "response_format.type"
+          }
+        },
+        {
+          "key": "user",
+          "type": "string",
+          "label": "User",
+          "mapsTo": {
+            "target": "body",
+            "path": "user"
+          }
+        },
+        {
+          "key": "metadata",
+          "type": "json",
+          "label": "Metadata",
+          "mapsTo": {
+            "target": "body",
+            "path": "metadata"
+          }
+        }
+      ],
+      "uiSchema": {
+        "groups": [
+          {
+            "id": "credentials",
+            "label": "Credentials",
+            "order": 1,
+            "labelI18n": {
+              "ko": "인증 정보"
+            }
+          },
+          {
+            "id": "model",
+            "label": "Model",
+            "order": 2,
+            "labelI18n": {
+              "ko": "모델"
+            }
+          },
+          {
+            "id": "generation",
+            "label": "Generation",
+            "order": 3,
+            "labelI18n": {
+              "ko": "생성"
+            }
+          },
+          {
+            "id": "reasoning",
+            "label": "Reasoning",
+            "order": 4,
+            "labelI18n": {
+              "ko": "추론"
+            }
+          },
+          {
+            "id": "output",
+            "label": "Output",
+            "order": 5,
+            "labelI18n": {
+              "ko": "출력"
+            }
+          },
+          {
+            "id": "control",
+            "label": "Control",
+            "order": 6,
+            "labelI18n": {
+              "ko": "요청 제어"
+            }
+          }
+        ],
+        "fields": [
+          {
+            "key": "apiKey",
+            "widget": "secret",
+            "visibility": "basic",
+            "group": "credentials",
+            "order": 1
+          },
+          {
+            "key": "modelId",
+            "widget": "combobox",
+            "visibility": "basic",
+            "group": "model",
+            "order": 1
+          },
+          {
+            "key": "max_completion_tokens",
+            "widget": "slider",
+            "visibility": "basic",
+            "group": "generation",
+            "order": 1
+          },
+          {
+            "key": "reasoning_effort",
+            "widget": "combobox",
+            "visibility": "basic",
+            "group": "reasoning",
+            "order": 1
+          },
+          {
+            "key": "verbosity",
+            "widget": "select",
+            "visibility": "basic",
+            "group": "reasoning",
+            "order": 2
+          },
+          {
+            "key": "service_tier",
+            "widget": "select",
+            "visibility": "advanced",
+            "group": "control",
+            "order": 1
+          },
+          {
+            "key": "response_format",
+            "widget": "select",
+            "visibility": "advanced",
+            "group": "output",
+            "order": 1
+          },
+          {
+            "key": "user",
+            "widget": "text",
+            "visibility": "advanced",
+            "group": "control",
+            "order": 2
+          },
+          {
+            "key": "metadata",
+            "widget": "json",
+            "visibility": "advanced",
+            "group": "control",
+            "order": 3
+          }
+        ]
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://platform.openai.com/docs/models",
+        "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+        "https://developers.openai.com/api/docs/guides/deployment-checklist",
+        "https://developers.openai.com/api/docs/guides/fast-mode"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "sourceUrls": [
+          "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+        ],
+        "notes": "At most 922,000 input tokens. Tool calling, audio input and video understanding require the Responses API.",
+        "notesI18n": {
+          "ko": "입력은 최대 922,000토큰입니다. 도구 호출, 오디오 입력, 영상 이해에는 Responses API가 필요합니다."
+        }
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
     "openai:o3": {
       "id": "openai:o3",
       "version": 2,
@@ -40306,8 +42295,8 @@
     },
     "openrouter:deepseek-v41-flash": {
       "id": "openrouter:deepseek-v41-flash",
-      "version": 1,
-      "updatedAt": 1790150564289,
+      "version": 2,
+      "updatedAt": 1797075345920,
       "displayName": "DeepSeek V4.1 Flash",
       "displayNameI18n": {
         "ko": "DeepSeek V4.1 Flash"
@@ -40342,6 +42331,7 @@
       "capabilities": [
         "streaming",
         "reasoning",
+        "vision",
         "tools",
         "json"
       ],
@@ -41270,8 +43260,8 @@
     },
     "openrouter:glm-53": {
       "id": "openrouter:glm-53",
-      "version": 1,
-      "updatedAt": 1790150564289,
+      "version": 2,
+      "updatedAt": 1797075345920,
       "displayName": "GLM 5.3",
       "displayNameI18n": {
         "ko": "GLM 5.3"
@@ -41315,11 +43305,101 @@
       ],
       "limits": {
         "known": true,
-        "contextWindowTokens": 1310720,
+        "contextWindowTokens": 1048576,
         "sourceUrls": [
           "https://openrouter.ai/api/v1/models"
         ],
         "maxOutputTokens": 131072
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
+    "openrouter:glm-54": {
+      "id": "openrouter:glm-54",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "GLM 5.4",
+      "displayNameI18n": {
+        "ko": "GLM 5.4"
+      },
+      "providerBaseId": "openrouter",
+      "description": "GLM 5.4 via OpenRouter (z-ai/glm-5.4).",
+      "descriptionI18n": {
+        "ko": "GLM 5.4 (OpenRouter, z-ai/glm-5.4)."
+      },
+      "tags": [
+        "openrouter",
+        "glm"
+      ],
+      "sortOrder": 559,
+      "modelId": "z-ai/glm-5.4",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://openrouter.ai/api/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "enum": [
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning.effort"
+          }
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": [
+          {
+            "key": "top_a",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 6
+          }
+        ]
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://openrouter.ai/api/v1/models",
+        "https://openrouter.ai/docs",
+        "https://openrouter.ai/z-ai/glm-5.4"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 943718,
+        "sourceUrls": [
+          "https://openrouter.ai/api/v1/models"
+        ]
       },
       "recommendedTokenizer": "tik",
       "profileStatus": "current"
@@ -42438,6 +44518,169 @@
       "recommendedTokenizer": "tik",
       "profileStatus": "current"
     },
+    "openrouter:gpt-63-astra": {
+      "id": "openrouter:gpt-63-astra",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "GPT-6.3 Astra",
+      "displayNameI18n": {
+        "ko": "GPT-6.3 Astra"
+      },
+      "providerBaseId": "openrouter",
+      "description": "GPT-6.3 Astra via OpenRouter (openai/gpt-6.3-astra).",
+      "descriptionI18n": {
+        "ko": "GPT-6.3 Astra (OpenRouter, openai/gpt-6.3-astra)."
+      },
+      "tags": [
+        "openrouter",
+        "openai",
+        "gpt",
+        "reasoning"
+      ],
+      "sortOrder": 558,
+      "modelId": "openai/gpt-6.3-astra",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://openrouter.ai/api/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "enum": [
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning.effort"
+          }
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": [
+          {
+            "key": "temperature",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 1
+          },
+          {
+            "key": "top_p",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 3
+          },
+          {
+            "key": "top_k",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 4
+          },
+          {
+            "key": "min_p",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 5
+          },
+          {
+            "key": "top_a",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 6
+          },
+          {
+            "key": "frequency_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 7
+          },
+          {
+            "key": "presence_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 8
+          },
+          {
+            "key": "repetition_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 9
+          },
+          {
+            "key": "stop",
+            "widget": "string-array",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 10
+          },
+          {
+            "key": "seed",
+            "widget": "number-input",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 11
+          }
+        ]
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://openrouter.ai/api/v1/models",
+        "https://openrouter.ai/docs",
+        "https://openrouter.ai/openai/gpt-6.3-astra"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "sourceUrls": [
+          "https://openrouter.ai/api/v1/models"
+        ]
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
     "openrouter:grok-45": {
       "id": "openrouter:grok-45",
       "version": 1,
@@ -42664,6 +44907,100 @@
       "recommendedTokenizer": "tik",
       "profileStatus": "current"
     },
+    "openrouter:kimi-k31-pro": {
+      "id": "openrouter:kimi-k31-pro",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "Kimi K3.1 Pro",
+      "displayNameI18n": {
+        "ko": "Kimi K3.1 Pro"
+      },
+      "providerBaseId": "openrouter",
+      "description": "Kimi K3.1 Pro via OpenRouter (moonshotai/kimi-k3.1-pro).",
+      "descriptionI18n": {
+        "ko": "Kimi K3.1 Pro (OpenRouter, moonshotai/kimi-k3.1-pro)."
+      },
+      "tags": [
+        "openrouter",
+        "kimi"
+      ],
+      "sortOrder": 563,
+      "modelId": "moonshotai/kimi-k3.1-pro",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://openrouter.ai/api/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "enum": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning.effort"
+          }
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": [
+          {
+            "key": "top_a",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 6
+          }
+        ]
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://openrouter.ai/api/v1/models",
+        "https://openrouter.ai/docs",
+        "https://openrouter.ai/moonshotai/kimi-k3.1-pro"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 693000,
+        "sourceUrls": [
+          "https://openrouter.ai/api/v1/models"
+        ]
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
     "openrouter:minimax-m3": {
       "id": "openrouter:minimax-m3",
       "version": 1,
@@ -42717,6 +45054,153 @@
           "https://openrouter.ai/api/v1/models"
         ],
         "maxOutputTokens": 512000
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
+    "openrouter:minimax-m4": {
+      "id": "openrouter:minimax-m4",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "MiniMax M4",
+      "displayNameI18n": {
+        "ko": "MiniMax M4"
+      },
+      "providerBaseId": "openrouter",
+      "description": "MiniMax M4 via OpenRouter (minimax/minimax-m4).",
+      "descriptionI18n": {
+        "ko": "MiniMax M4 (OpenRouter, minimax/minimax-m4)."
+      },
+      "tags": [
+        "openrouter",
+        "minimax"
+      ],
+      "sortOrder": 560,
+      "modelId": "minimax/minimax-m4",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://openrouter.ai/api/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "enum": [
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning.effort"
+          }
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": [
+          {
+            "key": "top_k",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 4
+          },
+          {
+            "key": "min_p",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 5
+          },
+          {
+            "key": "top_a",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 6
+          },
+          {
+            "key": "frequency_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 7
+          },
+          {
+            "key": "presence_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 8
+          },
+          {
+            "key": "repetition_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 9
+          },
+          {
+            "key": "stop",
+            "widget": "string-array",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 10
+          },
+          {
+            "key": "seed",
+            "widget": "number-input",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 11
+          }
+        ]
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://openrouter.ai/api/v1/models",
+        "https://openrouter.ai/docs",
+        "https://openrouter.ai/minimax/minimax-m4"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": 524288,
+        "sourceUrls": [
+          "https://openrouter.ai/api/v1/models"
+        ]
       },
       "recommendedTokenizer": "tik",
       "profileStatus": "current"
@@ -42990,6 +45474,349 @@
           "https://openrouter.ai/api/v1/models"
         ],
         "maxOutputTokens": 131072
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
+    "openrouter:qwen4-35b-a3b": {
+      "id": "openrouter:qwen4-35b-a3b",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "Qwen4 35B A3B",
+      "displayNameI18n": {
+        "ko": "Qwen4 35B A3B"
+      },
+      "providerBaseId": "openrouter",
+      "description": "Qwen4 35B A3B via OpenRouter (qwen/qwen4-35b-a3b).",
+      "descriptionI18n": {
+        "ko": "Qwen4 35B A3B (OpenRouter, qwen/qwen4-35b-a3b)."
+      },
+      "tags": [
+        "openrouter",
+        "qwen"
+      ],
+      "sortOrder": 562,
+      "modelId": "qwen/qwen4-35b-a3b",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://openrouter.ai/api/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "enum": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra High"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning.effort"
+          }
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": [
+          {
+            "key": "top_a",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 6
+          }
+        ]
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://openrouter.ai/api/v1/models",
+        "https://openrouter.ai/docs",
+        "https://openrouter.ai/qwen/qwen4-35b-a3b"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 65536,
+        "sourceUrls": [
+          "https://openrouter.ai/api/v1/models"
+        ]
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
+    "openrouter:qwen4-max": {
+      "id": "openrouter:qwen4-max",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "Qwen4 Max",
+      "displayNameI18n": {
+        "ko": "Qwen4 Max"
+      },
+      "providerBaseId": "openrouter",
+      "description": "Qwen4 Max via OpenRouter (qwen/qwen4-max).",
+      "descriptionI18n": {
+        "ko": "Qwen4 Max (OpenRouter, qwen/qwen4-max)."
+      },
+      "tags": [
+        "openrouter",
+        "qwen"
+      ],
+      "sortOrder": 561,
+      "modelId": "qwen/qwen4-max",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://openrouter.ai/api/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "enum": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra High"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning.effort"
+          }
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": [
+          {
+            "key": "min_p",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 5
+          },
+          {
+            "key": "top_a",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 6
+          },
+          {
+            "key": "repetition_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 9
+          }
+        ]
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://openrouter.ai/api/v1/models",
+        "https://openrouter.ai/docs",
+        "https://openrouter.ai/qwen/qwen4-max"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": 131072,
+        "sourceUrls": [
+          "https://openrouter.ai/api/v1/models"
+        ]
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
+    "openrouter:solar-mini-45": {
+      "id": "openrouter:solar-mini-45",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "Solar Mini 4.5",
+      "displayNameI18n": {
+        "ko": "Solar Mini 4.5"
+      },
+      "providerBaseId": "openrouter",
+      "description": "Solar Mini 4.5 via OpenRouter (upstage/solar-mini-4-5).",
+      "descriptionI18n": {
+        "ko": "Solar Mini 4.5 (OpenRouter, upstage/solar-mini-4-5)."
+      },
+      "tags": [
+        "openrouter",
+        "upstage",
+        "solar"
+      ],
+      "sortOrder": 564,
+      "modelId": "upstage/solar-mini-4-5",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://openrouter.ai/api/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "enum": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "minimal",
+              "label": "Minimal"
+            },
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning.effort"
+          }
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": [
+          {
+            "key": "top_k",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 4
+          },
+          {
+            "key": "min_p",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 5
+          },
+          {
+            "key": "top_a",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 6
+          },
+          {
+            "key": "repetition_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 9
+          },
+          {
+            "key": "stop",
+            "widget": "string-array",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 10
+          },
+          {
+            "key": "seed",
+            "widget": "number-input",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 11
+          }
+        ]
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://openrouter.ai/api/v1/models",
+        "https://openrouter.ai/docs",
+        "https://openrouter.ai/upstage/solar-mini-4-5"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 524288,
+        "maxOutputTokens": 131072,
+        "sourceUrls": [
+          "https://openrouter.ai/api/v1/models"
+        ]
       },
       "recommendedTokenizer": "tik",
       "profileStatus": "current"
@@ -45328,6 +48155,88 @@
       "recommendedTokenizer": "tik",
       "profileStatus": "current"
     },
+    "vercel:glm-54": {
+      "id": "vercel:glm-54",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "GLM 5.4",
+      "displayNameI18n": {
+        "ko": "GLM 5.4"
+      },
+      "providerBaseId": "vercel",
+      "description": "GLM 5.4 via Vercel AI Gateway (zai/glm-5.4).",
+      "descriptionI18n": {
+        "ko": "GLM 5.4 (Vercel AI Gateway, zai/glm-5.4)."
+      },
+      "tags": [
+        "vercel",
+        "glm"
+      ],
+      "sortOrder": 598,
+      "modelId": "zai/glm-5.4",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://ai-gateway.vercel.sh/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "enum": [
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning.effort"
+          }
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": []
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://ai-gateway.vercel.sh/v1/models",
+        "https://vercel.com/docs/ai-gateway",
+        "https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-chat-completions/reasoning"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 262144,
+        "sourceUrls": [
+          "https://ai-gateway.vercel.sh/v1/models"
+        ]
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
     "vercel:gpt-5-mini": {
       "id": "vercel:gpt-5-mini",
       "version": 1,
@@ -46588,6 +49497,141 @@
       "recommendedTokenizer": "tik",
       "profileStatus": "current"
     },
+    "vercel:gpt-63-astra": {
+      "id": "vercel:gpt-63-astra",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "GPT-6.3 Astra",
+      "displayNameI18n": {
+        "ko": "GPT-6.3 Astra"
+      },
+      "providerBaseId": "vercel",
+      "description": "GPT-6.3 Astra via Vercel AI Gateway (openai/gpt-6.3-astra).",
+      "descriptionI18n": {
+        "ko": "GPT-6.3 Astra (Vercel AI Gateway, openai/gpt-6.3-astra)."
+      },
+      "tags": [
+        "vercel",
+        "openai",
+        "gpt",
+        "reasoning"
+      ],
+      "sortOrder": 597,
+      "modelId": "openai/gpt-6.3-astra",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://ai-gateway.vercel.sh/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "enum": [
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning.effort"
+          }
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": [
+          {
+            "key": "temperature",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 1
+          },
+          {
+            "key": "top_p",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 3
+          },
+          {
+            "key": "frequency_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 4
+          },
+          {
+            "key": "presence_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 5
+          },
+          {
+            "key": "stop",
+            "widget": "string-array",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 6
+          },
+          {
+            "key": "seed",
+            "widget": "number-input",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 7
+          }
+        ]
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://ai-gateway.vercel.sh/v1/models",
+        "https://vercel.com/docs/ai-gateway",
+        "https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-chat-completions/reasoning"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1050000,
+        "maxOutputTokens": 128000,
+        "sourceUrls": [
+          "https://ai-gateway.vercel.sh/v1/models"
+        ]
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
     "vercel:grok-45": {
       "id": "vercel:grok-45",
       "version": 2,
@@ -46816,6 +49860,88 @@
       "recommendedTokenizer": "tik",
       "profileStatus": "current"
     },
+    "vercel:kimi-k31-pro": {
+      "id": "vercel:kimi-k31-pro",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "Kimi K3.1 Pro",
+      "displayNameI18n": {
+        "ko": "Kimi K3.1 Pro"
+      },
+      "providerBaseId": "vercel",
+      "description": "Kimi K3.1 Pro via Vercel AI Gateway (moonshotai/kimi-k3.1-pro).",
+      "descriptionI18n": {
+        "ko": "Kimi K3.1 Pro (Vercel AI Gateway, moonshotai/kimi-k3.1-pro)."
+      },
+      "tags": [
+        "vercel",
+        "kimi"
+      ],
+      "sortOrder": 602,
+      "modelId": "moonshotai/kimi-k3.1-pro",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://ai-gateway.vercel.sh/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "enum": [
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning.effort"
+          }
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": []
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://ai-gateway.vercel.sh/v1/models",
+        "https://vercel.com/docs/ai-gateway",
+        "https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-chat-completions/reasoning"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": 262144,
+        "sourceUrls": [
+          "https://ai-gateway.vercel.sh/v1/models"
+        ]
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
     "vercel:minimax-m3": {
       "id": "vercel:minimax-m3",
       "version": 1,
@@ -46869,6 +49995,96 @@
           "https://ai-gateway.vercel.sh/v1/models"
         ],
         "maxOutputTokens": 1000000
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
+    "vercel:minimax-m4": {
+      "id": "vercel:minimax-m4",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "MiniMax M4",
+      "displayNameI18n": {
+        "ko": "MiniMax M4"
+      },
+      "providerBaseId": "vercel",
+      "description": "MiniMax M4 via Vercel AI Gateway (minimax/minimax-m4).",
+      "descriptionI18n": {
+        "ko": "MiniMax M4 (Vercel AI Gateway, minimax/minimax-m4)."
+      },
+      "tags": [
+        "vercel",
+        "minimax"
+      ],
+      "sortOrder": 599,
+      "modelId": "minimax/minimax-m4",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://ai-gateway.vercel.sh/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "enum": [
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning.effort"
+          }
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": []
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://ai-gateway.vercel.sh/v1/models",
+        "https://vercel.com/docs/ai-gateway",
+        "https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-chat-completions/reasoning"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": 262144,
+        "sourceUrls": [
+          "https://ai-gateway.vercel.sh/v1/models"
+        ]
       },
       "recommendedTokenizer": "tik",
       "profileStatus": "current"
@@ -47141,6 +50357,178 @@
           "https://ai-gateway.vercel.sh/v1/models"
         ],
         "maxOutputTokens": 128000
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
+    "vercel:qwen4-35b-a3b": {
+      "id": "vercel:qwen4-35b-a3b",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "Qwen4 35B A3B",
+      "displayNameI18n": {
+        "ko": "Qwen4 35B A3B"
+      },
+      "providerBaseId": "vercel",
+      "description": "Qwen4 35B A3B via Vercel AI Gateway (alibaba/qwen4-35b-a3b).",
+      "descriptionI18n": {
+        "ko": "Qwen4 35B A3B (Vercel AI Gateway, alibaba/qwen4-35b-a3b)."
+      },
+      "tags": [
+        "vercel",
+        "qwen"
+      ],
+      "sortOrder": 601,
+      "modelId": "alibaba/qwen4-35b-a3b",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://ai-gateway.vercel.sh/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "enum": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra High"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning.effort"
+          }
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": []
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://ai-gateway.vercel.sh/v1/models",
+        "https://vercel.com/docs/ai-gateway",
+        "https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-chat-completions/reasoning"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": 262144,
+        "sourceUrls": [
+          "https://ai-gateway.vercel.sh/v1/models"
+        ]
+      },
+      "recommendedTokenizer": "tik",
+      "profileStatus": "current"
+    },
+    "vercel:qwen4-max": {
+      "id": "vercel:qwen4-max",
+      "version": 1,
+      "updatedAt": 1797075345920,
+      "displayName": "Qwen4 Max",
+      "displayNameI18n": {
+        "ko": "Qwen4 Max"
+      },
+      "providerBaseId": "vercel",
+      "description": "Qwen4 Max via Vercel AI Gateway (alibaba/qwen4-max).",
+      "descriptionI18n": {
+        "ko": "Qwen4 Max (Vercel AI Gateway, alibaba/qwen4-max)."
+      },
+      "tags": [
+        "vercel",
+        "qwen"
+      ],
+      "sortOrder": 600,
+      "modelId": "alibaba/qwen4-max",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://ai-gateway.vercel.sh/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "enum": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra High"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning.effort"
+          }
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": []
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://ai-gateway.vercel.sh/v1/models",
+        "https://vercel.com/docs/ai-gateway",
+        "https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-chat-completions/reasoning"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": 384000,
+        "sourceUrls": [
+          "https://ai-gateway.vercel.sh/v1/models"
+        ]
       },
       "recommendedTokenizer": "tik",
       "profileStatus": "current"
@@ -48916,7 +52304,7 @@
     "anthropic:haiku-55": "87ee9e3bc5c52208f04029b467aa97e90cd64bb78f9363aa8e6843f9c992aa29",
     "anthropic:opus-4": "82feacbf39d74714820155752987153371f99d6318621a1896440699e4bf329d",
     "anthropic:opus-41": "b0c3086804bcbd2b918d11641caed9f9ac02cbbac1248a46897ead68115a708c",
-    "anthropic:opus-45": "f063e4694cb520292008543e8e9289e6d302d9a7aed01c7641a7380c546c7aa7",
+    "anthropic:opus-45": "dba357d927a96d2b14d960f35cc8ee248705c1fb47f863b08dd2e7e104764dfc",
     "anthropic:opus-46": "bc365f4691f8437253603d5d899bd8df859e692505449d1c19fa01f13e24e42b",
     "anthropic:opus-47": "552303b47dfcde7490a66ffc3fd7dd04271dda694d0c8f6e23c5b18fc2bcbaef",
     "anthropic:opus-48": "932c0578592bc8951eb44588f0f6df1732e4b697755c104532ef8af150401994",
@@ -48940,8 +52328,8 @@
     "deepseek:v4-flash": "20771bd800d8f3fff803d0384f1ba6251802cb79991f7bce89fe3289814fe990",
     "deepseek:v4-pro-thinking": "dae0ba4d7633f572d7cb8e12e43227358a23b57ea14f97a367801ecf01f26022",
     "deepseek:v4-pro": "c4d3588abd6816c4cfe1e81560c0725fa01e7b15df5c0bfe008bd9516abbbe7f",
-    "deepseek:v41-flash-thinking": "ffc4f51a52668d6f433ce426fe398adff484909e8acd3903e7198f4cdc4758a9",
-    "deepseek:v41-flash": "b29ce90b4be9de53a797ce15f901befde1ad395269118728337f66e7371676fc",
+    "deepseek:v41-flash-thinking": "005c2583b51bbd6a857c40f849b81583542b36854a2d0ab0207cd4a80b64efbe",
+    "deepseek:v41-flash": "a070535013df601c68ad29c05e339ca943221ea9e3a44a81f5e157e589d7b7c0",
     "google:gemini-25-flash-lite": "0adc067b305a6b137491bbb9659961a1f559643604c3b909120827dc3a731a03",
     "google:gemini-25-flash": "dba8e6a4fdaa557920d3dfd7620c23f5af2c716b34af98e06448bb20bbfeb0b0",
     "google:gemini-25-pro": "0f1ab0f9f0b6929270a419e22aa58e19c0a7082d7bc042a0489e834b862ee10c",
@@ -48953,7 +52341,7 @@
     "google:gemini-36-flash": "fca237f5daa764d9a3f7d472b81c609e0b8a83a9a7c04fd32a1b80b485cddc8c",
     "google:gemini-37-flash": "28b553d1a88fd88f2070bb2b68261328519221793296a113c6cb0fa6a7f0d28a",
     "google:gemini-38-flash": "b37350106724fc67937144bfa672651a1c901ac8015e74c1e54aafc204dae78c",
-    "google:gemini-4-argon": "592282d7ea62019beaa180a335e3a70ab7564fd8849cc1985335535ab605e35a",
+    "google:gemini-4-argon": "884bd74bb0cdaaed97e05ddceb277f6d6b57347a5d9681a3078c3b2b9ebc150a",
     "google:gemini-4-carbon": "d47a252e1eaad917e09b73a4d5d5f4793dc220e53c623050cc3259efe60c2161",
     "google:gemini-4-hydrogen": "841934c1f5502b86d870839dce38cebdf6bdbd528033a6c5d78a69775e12ad96",
     "google:gemini-4-neon": "8247449bebe780bd522bfdc84bd746573088a7f06568fd75abbc04c161fcabe9",
@@ -49008,6 +52396,7 @@
     "llmgateway:gemini-4-neon": "403b117e1b3397a3930360692c03fc8679e4fcf74adc428cb295eeaf0e8787f3",
     "llmgateway:glm-52": "76439d28e78513fdb1f9f26fb0bbebfedec6cfa9d5e134fd71d409c1eb283db4",
     "llmgateway:glm-53": "b4a16e02974f10313ce0d6fb0b916a183db4c9b021d81048d78811d365148e40",
+    "llmgateway:glm-54": "dd54a45b66c794b7e645c83f8d8e2dfe18d210671eddda240a925df5ce0c59fb",
     "llmgateway:gpt-55": "002471e49938830586116c7b2da9a8d0c52f03776a0c3590ff1505fb9741ad45",
     "llmgateway:gpt-56-luna": "8282c611eecf0781f004810c3c6f955f7b61a96de9d307c849bfad29671c04cb",
     "llmgateway:gpt-56-sol": "65a19a2ca61cfac82a3d74850a817901231a384987522e108ac653edc2d6f9c4",
@@ -49019,13 +52408,17 @@
     "llmgateway:gpt-61-terra": "7bcbcb9567602ddf75493eb6f08e82b532d6ee9921c94d418905b7e81afa2773",
     "llmgateway:gpt-62-astra": "ce01de11fdc8a139d0668e15a994ccfd3738a739c55954174de11fb1673e88c4",
     "llmgateway:gpt-62-sol": "86d825c6dd92f2a0684a21d657ef4c9b0a0f58315489dc8b59addc2ef1bd15db",
+    "llmgateway:gpt-63-astra": "f6ad4060b5fa0a1a659347fa06efdcb2b71d45676eeb52b77f2bc6a6cd797c07",
     "llmgateway:grok-45": "8bc539e8e4b022eb5374b61c94273ffce956e9f21440c65f27a74517cfa19c5d",
     "llmgateway:grok-47": "0d38940a591ed0ca6913c4f8942380b47bae33873ae4fdf9cc29f2a7c139f600",
     "llmgateway:kimi-k3": "fc9a6970fb1969f15d809100957985ac71302648812cded7343df53b8e2ce372",
+    "llmgateway:kimi-k31-pro": "3fd5de99be67e06b406b52ab0027859758609ab7de293b62d24f5391c8e2e0f1",
     "llmgateway:minimax-m3": "dcebb2f1b6957956b4de9f69628b7ad6e8863b47b28df6c1cb785a130abf8eae",
     "llmgateway:openai-compatible": "95722e511ddb29657a2dee17868f7be7b0f3d896000946193c2bca5d0c65a82e",
     "llmgateway:qwen37-max": "dcd7ee2882f6ae428377766382aa7920f9d8b217c1f075dc22feb4a60417b42e",
     "llmgateway:qwen38-max": "e0ded0ce0c3857b1c375ab034adb9dd9b86f3c755310cfe4ad4671b0c76d005e",
+    "llmgateway:qwen4-35b-a3b": "4020bbd8b6ad2f6ad1587ebfade8af78905a567128671a984897e316ba68a978",
+    "llmgateway:qwen4-max": "3956ba23a8afa0bb1a5198ad338c0da2f87755ff99e710319e0946c183c84ee8",
     "nanogpt:claude-fable-51": "f999a3889bf85f6aae894851c587cd5dbae3fa00d3a83ed5ac14a74b3c007b76",
     "nanogpt:claude-fable-52": "4fe8b02e57c770dfa973cc596a8b2b7ad11c4f3c943b0a75072c1294648b4d7e",
     "nanogpt:claude-haiku-55": "810bec427fe518a4796da75ad9e8967d7962dd851b359d49d763d1c74b2dddd6",
@@ -49033,7 +52426,7 @@
     "nanogpt:claude-sonnet-5": "4b440d0b2a40a7018dcd474cab4f9de8c3fa79396e373f8eacab34e352ae50e3",
     "nanogpt:claude-sonnet-55": "c38dd0ea97c6b7a6d18d7a08bf80a7cf783196bb8b11235785b0632f1706a871",
     "nanogpt:deepseek-v4-flash": "362aaf28e8b73dac9c06753fa1bb0f74569ad50c2d8592801e37f54c7d3948be",
-    "nanogpt:deepseek-v4-pro": "4a65d765792f354e79fe1b2a99fac4b492a870d37da14b53edbec800b3a0555e",
+    "nanogpt:deepseek-v4-pro": "68fa5c4d735ca8cd60aaf17526f06024bdcd695bd2126261605eb01cbbf1af44",
     "nanogpt:deepseek-v41-flash": "f092e56982fd9b9d40fac51cab403860854bfb553c4fafda1bc32264c261787f",
     "nanogpt:gemini-35-flash-lite": "034f79d4f27c5e999529d02c3078087c84038a387b1cacd9a6a16d9a521a6237",
     "nanogpt:gemini-36-flash": "fd36179e02423edc96fea034da2e69fe9671c6bcfa860a1bcf7eea1c291aa44d",
@@ -49042,10 +52435,12 @@
     "nanogpt:gemini-4-argon": "94316bdaaf5f4c8a98efab44cd16c8fb79803cad918ad3638bde50313c1288a2",
     "nanogpt:gemini-4-carbon": "b451060982be8e639deca5ab0d2f7c54679311a1b76c56ebb9d8126007168d60",
     "nanogpt:gemini-4-hydrogen": "29602673ef1cf47950e1d68f926018c636681d1ea8e1370d3792263dbeff91a9",
+    "nanogpt:gemini-4-neon": "93b985fd8b320c0c5f7e0541d7d2c60622ebfe954d5e444136a9370bb234e8fc",
     "nanogpt:gemma-4-31b": "bfed19636c85b0a4a3fde5ddeb25158fa2c9fb5b7ee5dbc55660e2ac663c7e2a",
     "nanogpt:glm-51": "3f2d1d24d7a84b19232f4ac1b37182006b9c4948fd6eb315672e5e7ad1fe238f",
     "nanogpt:glm-52": "b0f4a94430929a2000938bd0c8bb9821e5cb9d7bec7bb80a2325a04980220b49",
     "nanogpt:glm-53": "d961d2f0f9804da61d4749d450ea30bacccdcf7e3c8a60f9e51f6bf145e3ad10",
+    "nanogpt:glm-54": "b7dd6234d6a342ebf696029efd749b5cab36e9356fe452a3a09d82b6100af279",
     "nanogpt:gpt-56-luna": "2685a167f33198b6d5b75bf2b6b0a2f90234a6ab7fa60e2b92462b6be6f2e2dc",
     "nanogpt:gpt-56-sol": "e033d7a88a6bf4ef0b1a89e647a3f1d02338c5d13af600379390433962a2f344",
     "nanogpt:gpt-56-terra": "e4aed1500d89d4e26393d7eaaee5a25c99036b0f27f22b6046cb84b6c2b7d674",
@@ -49056,17 +52451,23 @@
     "nanogpt:gpt-61-terra": "f8d591972b2667c42cb035df505932d747ed6b0da1a70b51831dcbc7472ff09c",
     "nanogpt:gpt-62-astra": "0379935e9876018f53056852bb85ec5408d0d854ffc7b92a859db0fd652636df",
     "nanogpt:gpt-62-sol": "dbaecb165310029d4534dd8854c1f09f5678b87b13a869e8e2dbe5e342d27953",
+    "nanogpt:gpt-63-astra": "2268ae6277320bbf8a3c0a808353a2ddf68b8ce8d325d6d2f458323e7c71199f",
     "nanogpt:gpt-oss-120b": "a7987b92992d202bcb991e41a079d5ebfeb8cc26427ed729440e929c33806215",
     "nanogpt:grok-45": "75052304082513093d01f32650911cc9900abf7bd2438ff7fa303d08e9186d06",
     "nanogpt:grok-47": "59a90fe91696c89ee03a6da0b548e0c992885a2a86b4499e04097c8b96694ccf",
     "nanogpt:kimi-k26": "819f59d33376de87d34f03686d286f5598c85a8ec4e44a9eb0a84118fd34b314",
     "nanogpt:kimi-k3": "31d166abd32c8fb20628a974c700ec639dea04f04220e30d4d50a3262353fe86",
+    "nanogpt:kimi-k31-pro": "de3b1503f20c2d66e64946a758116fa71575a023240a0e331f5bef82eab9505f",
     "nanogpt:minimax-m3": "82a57c2f138feaf51d1ebbcd9911c034951c15c236218f18d7af2f86b83a7915",
+    "nanogpt:minimax-m4": "6211a73500bad09bff335386894083ac28efd9d603e8311412028fa8c4fdfa68",
     "nanogpt:openai-compatible": "b5f441f1116067cd045c28549e9c22ea0baa952bb1ce288916f3743430a1de38",
-    "nanogpt:qwen37-max": "2ddb56156b0771c708d97d9fe6a46e70bdeee43c3be4da889f9d77160f2fc8d3",
-    "nanogpt:qwen37-plus": "a84d46bed5495dd6f8960228eef62264c3a487ffbb8d882ba343f59dc5089f10",
+    "nanogpt:qwen37-max": "620029c42337fe63abfe91c0a0eeedaf1eff28347f169580c5e8e88cfd8fabb7",
+    "nanogpt:qwen37-plus": "e4d670d208ea961ba50958bf465d5b3c38009435e92c8a638c256c9641142684",
     "nanogpt:qwen38-flash": "eeaef17ce0e9847206922bb31ed5b8ac176f717be7cbfb8e00600442fc5f55d6",
     "nanogpt:qwen38-max": "ae47dc2ed34e620b6d0239622596d1d65af8371350a2a8990ebef7ddc8f3c8da",
+    "nanogpt:qwen4-35b-a3b": "a47e6c9f326a380e756d3cb25b795ad21219fd69d599f5f4e0c9b1b72e1491c5",
+    "nanogpt:qwen4-max": "35bc68a9d352d9347d2d2697beabee6234f559c9723bf6b0ca9c0e9ffaacc962",
+    "nanogpt:solar-mini-45": "de9c2f806cd08828017dbf46fed12fbf482195b63ace7ef744871d6abdd80dae",
     "neuralwatt:gemma-4-31b": "5c629e411773f3c5ccef947fda87ccecbf7c9a57e0f171354985abb37d4b0576",
     "neuralwatt:glm-51": "fe38d1f1e902852d610ad504143223e8d52b31d2f9ce137548f71138b9572f0d",
     "neuralwatt:glm-52": "af1997b666e6c76117b35b3fd1ef0f17bf4d134742ef144d93cfe9a4c3e4baab",
@@ -49074,6 +52475,7 @@
     "neuralwatt:kimi-k25": "be8a0a62f4278b54d7f5e0357592ce748394d1b4953250d7e427693f9c55a736",
     "neuralwatt:kimi-k26": "790bb599f12720589aaab81c56bf2da869ed39479d083768add8e6429bc8cfb3",
     "neuralwatt:kimi-k27-code": "6aec8f01f0c2f8c23b56e58d35bec0e4ea631e982a34b685b5420ae44daf80a9",
+    "neuralwatt:kimi-k31-pro": "8e480ec264430cb57cfd6b3b622798ebfc8734bfe90ffcf8eefc530f4f2d77b6",
     "neuralwatt:openai-compatible": "54f4863da2cb63d76cd1ea3a646c38e4e2e3970d475dc2498d92ef6a92eafd93",
     "neuralwatt:qwen35-397b": "cad358c5ac4a5d5492b2ec3aa3b5e388fed6b42cd4faf9e7a174ee8718e9be9d",
     "neuralwatt:qwen36-35b": "14359a100860889882bca101e578b8f91e29cb961b9165f9879f9074b3363a34",
@@ -49086,10 +52488,12 @@
     "ollama-cloud:glm-51": "7b3dd6fe5f131a29302e523c3e6ec608ba1fdc591ba0e2e20535453e19e1a98a",
     "ollama-cloud:glm-52": "fcce797ef4993782e24b6281e359acd62aa2832e50762e33e065688c591e048d",
     "ollama-cloud:glm-53": "d3d704499157abcee8b46a7a241a61c0b442161cafed1947bec338b5549a4bed",
+    "ollama-cloud:glm-54": "aee6b9a3c7bfdf4c896afa1b6b701b5cc929fc8c03f57b3273e9c042a0ff6b97",
     "ollama-cloud:gpt-oss-120b": "6a58e05bf74d2d518ae070663199d16f94dc7c9a145020f6472139eb0b84f52a",
     "ollama-cloud:gpt-oss-20b": "4c5e874c8b1f0b8af72047b66acfd4a4f680201680761ce0d0b4bf090918b7ef",
     "ollama-cloud:kimi-k26": "1e6520ff339f371993d6b2c31941e77c78ccacf9098ae145b9a23779de6a968a",
     "ollama-cloud:kimi-k27-code": "e71bada1433ed225a427aad710c20b1ae87bd1b085cba36553a82554db0e9501",
+    "ollama-cloud:kimi-k31-pro": "f0fd8be99fe9c2bf72644f0636926b1d65f3d9373009e2a1b7905e90016f06c6",
     "ollama-cloud:minimax-m3": "247305d2ff4d56f7067194cb637193cbf29db7dfa37a7f888fb1a408949e241d",
     "ollama-cloud:nemotron-3-ultra": "2ea549b0dcb6fdf3447603b266dcdb40677efad3ee47a06c7f4be3c5c98f1ff8",
     "ollama-cloud:qwen35-397b": "42c130f02fbf7d8f9837fc64eea8fd141a249b2c1b093d2e0076b10e530b055e",
@@ -49118,6 +52522,7 @@
     "openai:gpt-61-terra": "2572941e9080a4be41430f4bb01dd617b2b6aa22a7b006bfe642bb2eb6deff53",
     "openai:gpt-62-astra": "7ccfc5fa9daaf8e908c195ed3448752519b53e6f41bdb8b0076f7767027c901c",
     "openai:gpt-62-sol": "3f47f962ccde1dada93dbc71e30b9f33e4b0e8cd5a6be8c2b2ffdebcbbd5181c",
+    "openai:gpt-63-astra": "58f295da9ba965a71e2748167f2d2bb08f5e4df91e57bf90ae9cf20ae46fd681",
     "openai:o3": "725f73c0d94014ed93451209c2cc2d3681b14d451cdb17a9357fb9edba98aba1",
     "openai-compatible:custom-noauth": "7048ecedbb15d1f851a38077305a2a78093277e81eb8e829f13f9b5f3f7ac696",
     "openai-compatible:custom": "d834ef2a60831caef1659f939cc1c4aac4546cf341b125fc93795bcf8babd45b",
@@ -49135,7 +52540,7 @@
     "openrouter:claude-sonnet-55": "03b22e5ded17cfbcfc08a2df519c6b11a823a6d7549afcf3f71a32f5e1b176f0",
     "openrouter:deepseek-v4-flash": "c5d25fd09b0fb3c4bae9f50e5c7ec64e86c7a9c4218d9a5b1568a0da11000934",
     "openrouter:deepseek-v4-pro": "fdddb173e743fadae2c15711ba3c35534b8c3f851280bd4e32255f4c556adab1",
-    "openrouter:deepseek-v41-flash": "62663abe33b767f7bbb0ce371c23252c2034d75f7dd339579c815fdf73abab60",
+    "openrouter:deepseek-v41-flash": "fd9a3da0b226b652500a5b3ee21346fc11da581f5519545ceedd60ee6ba53d09",
     "openrouter:gemini-3-flash": "62eeb288987748300170d17474f7e709afacc85a2c2a34b9ff837f93a2046e07",
     "openrouter:gemini-31-flash-lite": "f4f72c1cead3db47c87e882d9f20e26ae0adf65a867f78c9fad346406b18f423",
     "openrouter:gemini-31-pro": "21aa979bb7f0e3c06cb99d055e3f1599652c2e23a0dbb062259568b0e78c9ac6",
@@ -49152,7 +52557,8 @@
     "openrouter:gemma-4-31b": "189d5411dd94a5daf1eb3e4f59d11e579666bc22f087eba76bb92b405bcad59b",
     "openrouter:glm-51": "ea2059292affa92758f12811fb8243250c0ee577887a50d0c9b5dbd8c8e355cf",
     "openrouter:glm-52": "806581f71e1369e77e9bc7f5e7e3b85aa6c732a6b4bf35a9e646b38c5a343943",
-    "openrouter:glm-53": "e6e7d625d1858fee14a021320cbdfd32a6e32215f967fbefbe77b8469b766efd",
+    "openrouter:glm-53": "d101cb2cd8f7e1c9911df220bc28ad677eb7fd1066fa2794d9790da7fafda993",
+    "openrouter:glm-54": "adb42f85580f8e07a778767340172099aa6d20c94a12bd13c3aa986ce0343376",
     "openrouter:gpt-5-mini": "9415993d2761c02e2e880ea2f670d36e0067e70e2e2747af19523d0c245db3f8",
     "openrouter:gpt-5-nano": "275ffec6d740b1dea442f96be12d583a951db2c8e3ae46c6d2a54228400690a1",
     "openrouter:gpt-5": "c6c0986c7b790b0cc8c256000dd6349e3f957514f237791286d6c4ab9614e14a",
@@ -49172,16 +52578,22 @@
     "openrouter:gpt-61-terra": "ffdea73ba9fae14cf898654d283ca671c092c0c40433938f88004ada940f638b",
     "openrouter:gpt-62-astra": "f7624de5258a38ba2b6412e85d95129089bdf5ea0a379bf8e9c24a816f914c31",
     "openrouter:gpt-62-sol": "9ff6f5d7f8ef5274d01527a0d8bcae6411918ed2d1c76628d0f80553c2a75da8",
+    "openrouter:gpt-63-astra": "7241963d8b22c5fc6f0e86ff7bb40b0d354d7322c217d04681544880b0802b14",
     "openrouter:grok-45": "d57698af3e65d391f2dd3d8664732c675906075af2453dcacd6f2d9196c1b540",
     "openrouter:grok-47": "2493848623eb699e49116a39e0fdf12897d5735dd4a6524d63dcf8f1a4d665cf",
     "openrouter:kimi-k26": "118eae16a02938843faccc3c996e727c70f87d515d6fd1b0c3ec9fb2f1462324",
     "openrouter:kimi-k3": "2939b082383e2b7add2f7862e903cd52abff9bcd0b84b6ff76d2d31dfd15de9b",
+    "openrouter:kimi-k31-pro": "7a815b483ed54a1239265f2e714c3265235d3a4e383928840f2e684c0f8ab7ad",
     "openrouter:minimax-m3": "931328b2e02ea4683ad542df533d6707b37d66c3b620cd72bdaf50eb96d970fb",
+    "openrouter:minimax-m4": "1f14fb33bdda1531f7fc4a89ddd23c74a257c91cfb423a51c250228b67dcfce5",
     "openrouter:openai-compatible": "3c99e08637648252f92143d8ce8477e481ba29ad7ecee9f0bc48a9ce55375363",
     "openrouter:qwen37-max": "048b06fc5e04284cdc609bf88f8a60d276e86d1b8a87e203e0c691642350722b",
     "openrouter:qwen37-plus": "57eea1363a8dc2a249a237d18f74bd69ff32d46b886203431fc4b74abfcba7d5",
     "openrouter:qwen38-flash": "9067bdb7fbcdc9edcb9d7b56d9511dc0ada7fa664b82c2740148e80da528de11",
     "openrouter:qwen38-max": "0671e432c1c554fe46f9d3306400545b0be5b18a49a4341aeb8156c9e7587b57",
+    "openrouter:qwen4-35b-a3b": "9399fa7e1c55098045bdc08f198276e4d166f1c106d3529752fb28b8d73b4e16",
+    "openrouter:qwen4-max": "0366ee575e8938cf8bd0dbd335cbb787c2182fab561f958f534df60445c6aea7",
+    "openrouter:solar-mini-45": "1e158b8a222841f02cea037e9e836602b59c7578dc535363214b3810d86825cf",
     "square1:deepseek-v4-flash-0731": "dfb6ef11067bf194def812936146a7b756fbe535b1edb04ff7df1c83cc90ebb0",
     "square1:deepseek-v41-flash": "21d4e2d2c48c176ee1f035eaef6a792d68f20afb80df70745acf710a24cd792a",
     "square1:glm-52-code": "93a63c9a6cd8ef2f537b4aca079660d6e78b7dea12c854ef3a37b1f4c3f7f586",
@@ -49221,6 +52633,7 @@
     "vercel:glm-51": "5f8e7ffd9c42778b7d2b634ca26d8b390d583f0a01173c302319a1ca86be9859",
     "vercel:glm-52": "7674eb94c8d00fb8db0df5462443387e858f7070810318c4b576b3802c5491c4",
     "vercel:glm-53": "bb7f67df2a10a91a245b154f73ffff93e19b3c35ec9323586963f5a7c5b4f50d",
+    "vercel:glm-54": "5f58c15a317ffcb5ce6c20f21b1363e4238a1a935f9aba78d6301cd1280b050b",
     "vercel:gpt-5-mini": "e8c014841c4fe99465be2fe57916623116d1503c04ed2ab29908551ab4d462ac",
     "vercel:gpt-5-nano": "4528010ff95c651ebcef774267a42ab3e9bee0eba71975b81641bd99d329b60f",
     "vercel:gpt-5": "6c03f29ed89e78a75cd64b3f0afab0a6db14ca3993fbeed2ef52af9140821e14",
@@ -49241,16 +52654,21 @@
     "vercel:gpt-61-terra": "dbd1afcead0c2dd732b10195d1d54c021865d3a5f0163d369a145995e7f34932",
     "vercel:gpt-62-astra": "3b72db7e62aaace821e556c2f48684bd61af519b29f3cff1d9cebba4bd88cc18",
     "vercel:gpt-62-sol": "45bec866c311c50bfa3a3985fea57c2520b5566db9a492314843803db1a48200",
+    "vercel:gpt-63-astra": "e8f3f00c3294eb4e9947a17a8ce0c75833739393f91525961e865e80e815f785",
     "vercel:grok-45": "f8eda538d3bbc03a98237c2b81b544e3beb96396f920279ebbdc57d411e71870",
     "vercel:grok-47": "6b8e13cf9d9ce937b88f44934a44a8394352c8dab1ba56e4082fe538f53531f6",
     "vercel:kimi-k26": "6fa523568ccbf572e624d55cc4affbbd8213049b9562ca1cad44694f22c2faea",
     "vercel:kimi-k3": "ef4accf6656ef1f1dd433b13451f348446a2efbaa4384f7dc2a499532d4b90bc",
+    "vercel:kimi-k31-pro": "cf8979e811a1b223ce0b021ff3821c0d6960eaaf819b6729ad93e170119ebe86",
     "vercel:minimax-m3": "44a2731faf35a94ddec6ad856b3b1077d2937915b5479e3737ca8e9e35f6b5b3",
+    "vercel:minimax-m4": "9a965ef092cdf21d3709437c5076a8f2d869b3ebb12318889f0470fd335fdba4",
     "vercel:openai-compatible": "9d3840cf7aae4127b8d49602c70c664661ebc7343fa17492671c001b77a985cd",
     "vercel:qwen37-max": "7cb5bae51a325a77ff45b6ad817fed17f2dca8d9163472770d642db9c3c16879",
     "vercel:qwen37-plus": "84492c6ac4dcb865a3902eaa0a2eb0ca622859590a3d30dbe3fd796cdc425ea6",
     "vercel:qwen38-flash": "8ba56a4aeec8855d701aad9ecf1d34bfcc06ab893c364e2664a9f1b50b9ca2fe",
     "vercel:qwen38-max": "5ef782f010615f55dd65ab04280cabfe4116822f7a692524bb565aa926cb713a",
+    "vercel:qwen4-35b-a3b": "084466abc61b7faef2502baa3992f784a84e319b841d8fbebfcadce9d03863b3",
+    "vercel:qwen4-max": "e0ee7400734751229dea1917a5edec248b1832a1d84f682a13a7b01b2603e093",
     "vertex-gemini-native:flash": "235b65f0236c77713cf0df35df3582fc0d301f40ed28e8ae6a416a7429da46e6",
     "vertex-gemini-native:gemini-25-flash-lite": "96ac62c58a6e6b693f32cfd7232f5897dd62f429fdbab8ab5885e63e62a3d80e",
     "vertex-gemini-native:gemini-25-flash": "b2a9cb56464cead22a13963cc9de886ddedb9f8765296930a735ffa95bc59a27",

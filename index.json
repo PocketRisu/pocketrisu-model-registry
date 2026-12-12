@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "hash": "a76af7476d2f866c544439f7fd8fdad6ea83c2083d1a95c03129d0e8f8fac87a",
+  "hash": "918d2ef1363fae22761f835f6cf31f0377e30009cfbb5b43442c6ce8877838f3",
   "baseProviders": [
     {
       "id": "anthropic-compatible",
@@ -152,7 +152,7 @@
     {
       "id": "anthropic:opus-45",
       "url": "profiles/anthropic/opus-45.json",
-      "hash": "f063e4694cb520292008543e8e9289e6d302d9a7aed01c7641a7380c546c7aa7"
+      "hash": "dba357d927a96d2b14d960f35cc8ee248705c1fb47f863b08dd2e7e104764dfc"
     },
     {
       "id": "anthropic:opus-46",
@@ -272,12 +272,12 @@
     {
       "id": "deepseek:v41-flash-thinking",
       "url": "profiles/deepseek/v41-flash-thinking.json",
-      "hash": "ffc4f51a52668d6f433ce426fe398adff484909e8acd3903e7198f4cdc4758a9"
+      "hash": "005c2583b51bbd6a857c40f849b81583542b36854a2d0ab0207cd4a80b64efbe"
     },
     {
       "id": "deepseek:v41-flash",
       "url": "profiles/deepseek/v41-flash.json",
-      "hash": "b29ce90b4be9de53a797ce15f901befde1ad395269118728337f66e7371676fc"
+      "hash": "a070535013df601c68ad29c05e339ca943221ea9e3a44a81f5e157e589d7b7c0"
     },
     {
       "id": "google:gemini-25-flash-lite",
@@ -337,7 +337,7 @@
     {
       "id": "google:gemini-4-argon",
       "url": "profiles/google/gemini-4-argon.json",
-      "hash": "592282d7ea62019beaa180a335e3a70ab7564fd8849cc1985335535ab605e35a"
+      "hash": "884bd74bb0cdaaed97e05ddceb277f6d6b57347a5d9681a3078c3b2b9ebc150a"
     },
     {
       "id": "google:gemini-4-carbon",
@@ -610,6 +610,11 @@
       "hash": "b4a16e02974f10313ce0d6fb0b916a183db4c9b021d81048d78811d365148e40"
     },
     {
+      "id": "llmgateway:glm-54",
+      "url": "profiles/llmgateway/glm-54.json",
+      "hash": "dd54a45b66c794b7e645c83f8d8e2dfe18d210671eddda240a925df5ce0c59fb"
+    },
+    {
       "id": "llmgateway:gpt-55",
       "url": "profiles/llmgateway/gpt-55.json",
       "hash": "002471e49938830586116c7b2da9a8d0c52f03776a0c3590ff1505fb9741ad45"
@@ -665,6 +670,11 @@
       "hash": "86d825c6dd92f2a0684a21d657ef4c9b0a0f58315489dc8b59addc2ef1bd15db"
     },
     {
+      "id": "llmgateway:gpt-63-astra",
+      "url": "profiles/llmgateway/gpt-63-astra.json",
+      "hash": "f6ad4060b5fa0a1a659347fa06efdcb2b71d45676eeb52b77f2bc6a6cd797c07"
+    },
+    {
       "id": "llmgateway:grok-45",
       "url": "profiles/llmgateway/grok-45.json",
       "hash": "8bc539e8e4b022eb5374b61c94273ffce956e9f21440c65f27a74517cfa19c5d"
@@ -678,6 +688,11 @@
       "id": "llmgateway:kimi-k3",
       "url": "profiles/llmgateway/kimi-k3.json",
       "hash": "fc9a6970fb1969f15d809100957985ac71302648812cded7343df53b8e2ce372"
+    },
+    {
+      "id": "llmgateway:kimi-k31-pro",
+      "url": "profiles/llmgateway/kimi-k31-pro.json",
+      "hash": "3fd5de99be67e06b406b52ab0027859758609ab7de293b62d24f5391c8e2e0f1"
     },
     {
       "id": "llmgateway:minimax-m3",
@@ -698,6 +713,16 @@
       "id": "llmgateway:qwen38-max",
       "url": "profiles/llmgateway/qwen38-max.json",
       "hash": "e0ded0ce0c3857b1c375ab034adb9dd9b86f3c755310cfe4ad4671b0c76d005e"
+    },
+    {
+      "id": "llmgateway:qwen4-35b-a3b",
+      "url": "profiles/llmgateway/qwen4-35b-a3b.json",
+      "hash": "4020bbd8b6ad2f6ad1587ebfade8af78905a567128671a984897e316ba68a978"
+    },
+    {
+      "id": "llmgateway:qwen4-max",
+      "url": "profiles/llmgateway/qwen4-max.json",
+      "hash": "3956ba23a8afa0bb1a5198ad338c0da2f87755ff99e710319e0946c183c84ee8"
     },
     {
       "id": "nanogpt:claude-fable-51",
@@ -737,7 +762,7 @@
     {
       "id": "nanogpt:deepseek-v4-pro",
       "url": "profiles/nanogpt/deepseek-v4-pro.json",
-      "hash": "4a65d765792f354e79fe1b2a99fac4b492a870d37da14b53edbec800b3a0555e"
+      "hash": "68fa5c4d735ca8cd60aaf17526f06024bdcd695bd2126261605eb01cbbf1af44"
     },
     {
       "id": "nanogpt:deepseek-v41-flash",
@@ -780,6 +805,11 @@
       "hash": "29602673ef1cf47950e1d68f926018c636681d1ea8e1370d3792263dbeff91a9"
     },
     {
+      "id": "nanogpt:gemini-4-neon",
+      "url": "profiles/nanogpt/gemini-4-neon.json",
+      "hash": "93b985fd8b320c0c5f7e0541d7d2c60622ebfe954d5e444136a9370bb234e8fc"
+    },
+    {
       "id": "nanogpt:gemma-4-31b",
       "url": "profiles/nanogpt/gemma-4-31b.json",
       "hash": "bfed19636c85b0a4a3fde5ddeb25158fa2c9fb5b7ee5dbc55660e2ac663c7e2a"
@@ -798,6 +828,11 @@
       "id": "nanogpt:glm-53",
       "url": "profiles/nanogpt/glm-53.json",
       "hash": "d961d2f0f9804da61d4749d450ea30bacccdcf7e3c8a60f9e51f6bf145e3ad10"
+    },
+    {
+      "id": "nanogpt:glm-54",
+      "url": "profiles/nanogpt/glm-54.json",
+      "hash": "b7dd6234d6a342ebf696029efd749b5cab36e9356fe452a3a09d82b6100af279"
     },
     {
       "id": "nanogpt:gpt-56-luna",
@@ -850,6 +885,11 @@
       "hash": "dbaecb165310029d4534dd8854c1f09f5678b87b13a869e8e2dbe5e342d27953"
     },
     {
+      "id": "nanogpt:gpt-63-astra",
+      "url": "profiles/nanogpt/gpt-63-astra.json",
+      "hash": "2268ae6277320bbf8a3c0a808353a2ddf68b8ce8d325d6d2f458323e7c71199f"
+    },
+    {
       "id": "nanogpt:gpt-oss-120b",
       "url": "profiles/nanogpt/gpt-oss-120b.json",
       "hash": "a7987b92992d202bcb991e41a079d5ebfeb8cc26427ed729440e929c33806215"
@@ -875,9 +915,19 @@
       "hash": "31d166abd32c8fb20628a974c700ec639dea04f04220e30d4d50a3262353fe86"
     },
     {
+      "id": "nanogpt:kimi-k31-pro",
+      "url": "profiles/nanogpt/kimi-k31-pro.json",
+      "hash": "de3b1503f20c2d66e64946a758116fa71575a023240a0e331f5bef82eab9505f"
+    },
+    {
       "id": "nanogpt:minimax-m3",
       "url": "profiles/nanogpt/minimax-m3.json",
       "hash": "82a57c2f138feaf51d1ebbcd9911c034951c15c236218f18d7af2f86b83a7915"
+    },
+    {
+      "id": "nanogpt:minimax-m4",
+      "url": "profiles/nanogpt/minimax-m4.json",
+      "hash": "6211a73500bad09bff335386894083ac28efd9d603e8311412028fa8c4fdfa68"
     },
     {
       "id": "nanogpt:openai-compatible",
@@ -887,12 +937,12 @@
     {
       "id": "nanogpt:qwen37-max",
       "url": "profiles/nanogpt/qwen37-max.json",
-      "hash": "2ddb56156b0771c708d97d9fe6a46e70bdeee43c3be4da889f9d77160f2fc8d3"
+      "hash": "620029c42337fe63abfe91c0a0eeedaf1eff28347f169580c5e8e88cfd8fabb7"
     },
     {
       "id": "nanogpt:qwen37-plus",
       "url": "profiles/nanogpt/qwen37-plus.json",
-      "hash": "a84d46bed5495dd6f8960228eef62264c3a487ffbb8d882ba343f59dc5089f10"
+      "hash": "e4d670d208ea961ba50958bf465d5b3c38009435e92c8a638c256c9641142684"
     },
     {
       "id": "nanogpt:qwen38-flash",
@@ -903,6 +953,21 @@
       "id": "nanogpt:qwen38-max",
       "url": "profiles/nanogpt/qwen38-max.json",
       "hash": "ae47dc2ed34e620b6d0239622596d1d65af8371350a2a8990ebef7ddc8f3c8da"
+    },
+    {
+      "id": "nanogpt:qwen4-35b-a3b",
+      "url": "profiles/nanogpt/qwen4-35b-a3b.json",
+      "hash": "a47e6c9f326a380e756d3cb25b795ad21219fd69d599f5f4e0c9b1b72e1491c5"
+    },
+    {
+      "id": "nanogpt:qwen4-max",
+      "url": "profiles/nanogpt/qwen4-max.json",
+      "hash": "35bc68a9d352d9347d2d2697beabee6234f559c9723bf6b0ca9c0e9ffaacc962"
+    },
+    {
+      "id": "nanogpt:solar-mini-45",
+      "url": "profiles/nanogpt/solar-mini-45.json",
+      "hash": "de9c2f806cd08828017dbf46fed12fbf482195b63ace7ef744871d6abdd80dae"
     },
     {
       "id": "neuralwatt:gemma-4-31b",
@@ -938,6 +1003,11 @@
       "id": "neuralwatt:kimi-k27-code",
       "url": "profiles/neuralwatt/kimi-k27-code.json",
       "hash": "6aec8f01f0c2f8c23b56e58d35bec0e4ea631e982a34b685b5420ae44daf80a9"
+    },
+    {
+      "id": "neuralwatt:kimi-k31-pro",
+      "url": "profiles/neuralwatt/kimi-k31-pro.json",
+      "hash": "8e480ec264430cb57cfd6b3b622798ebfc8734bfe90ffcf8eefc530f4f2d77b6"
     },
     {
       "id": "neuralwatt:openai-compatible",
@@ -1000,6 +1070,11 @@
       "hash": "d3d704499157abcee8b46a7a241a61c0b442161cafed1947bec338b5549a4bed"
     },
     {
+      "id": "ollama-cloud:glm-54",
+      "url": "profiles/ollama-cloud/glm-54.json",
+      "hash": "aee6b9a3c7bfdf4c896afa1b6b701b5cc929fc8c03f57b3273e9c042a0ff6b97"
+    },
+    {
       "id": "ollama-cloud:gpt-oss-120b",
       "url": "profiles/ollama-cloud/gpt-oss-120b.json",
       "hash": "6a58e05bf74d2d518ae070663199d16f94dc7c9a145020f6472139eb0b84f52a"
@@ -1018,6 +1093,11 @@
       "id": "ollama-cloud:kimi-k27-code",
       "url": "profiles/ollama-cloud/kimi-k27-code.json",
       "hash": "e71bada1433ed225a427aad710c20b1ae87bd1b085cba36553a82554db0e9501"
+    },
+    {
+      "id": "ollama-cloud:kimi-k31-pro",
+      "url": "profiles/ollama-cloud/kimi-k31-pro.json",
+      "hash": "f0fd8be99fe9c2bf72644f0636926b1d65f3d9373009e2a1b7905e90016f06c6"
     },
     {
       "id": "ollama-cloud:minimax-m3",
@@ -1160,6 +1240,11 @@
       "hash": "3f47f962ccde1dada93dbc71e30b9f33e4b0e8cd5a6be8c2b2ffdebcbbd5181c"
     },
     {
+      "id": "openai:gpt-63-astra",
+      "url": "profiles/openai/gpt-63-astra.json",
+      "hash": "58f295da9ba965a71e2748167f2d2bb08f5e4df91e57bf90ae9cf20ae46fd681"
+    },
+    {
       "id": "openai:o3",
       "url": "profiles/openai/o3.json",
       "hash": "725f73c0d94014ed93451209c2cc2d3681b14d451cdb17a9357fb9edba98aba1"
@@ -1247,7 +1332,7 @@
     {
       "id": "openrouter:deepseek-v41-flash",
       "url": "profiles/openrouter/deepseek-v41-flash.json",
-      "hash": "62663abe33b767f7bbb0ce371c23252c2034d75f7dd339579c815fdf73abab60"
+      "hash": "fd9a3da0b226b652500a5b3ee21346fc11da581f5519545ceedd60ee6ba53d09"
     },
     {
       "id": "openrouter:gemini-3-flash",
@@ -1332,7 +1417,12 @@
     {
       "id": "openrouter:glm-53",
       "url": "profiles/openrouter/glm-53.json",
-      "hash": "e6e7d625d1858fee14a021320cbdfd32a6e32215f967fbefbe77b8469b766efd"
+      "hash": "d101cb2cd8f7e1c9911df220bc28ad677eb7fd1066fa2794d9790da7fafda993"
+    },
+    {
+      "id": "openrouter:glm-54",
+      "url": "profiles/openrouter/glm-54.json",
+      "hash": "adb42f85580f8e07a778767340172099aa6d20c94a12bd13c3aa986ce0343376"
     },
     {
       "id": "openrouter:gpt-5-mini",
@@ -1430,6 +1520,11 @@
       "hash": "9ff6f5d7f8ef5274d01527a0d8bcae6411918ed2d1c76628d0f80553c2a75da8"
     },
     {
+      "id": "openrouter:gpt-63-astra",
+      "url": "profiles/openrouter/gpt-63-astra.json",
+      "hash": "7241963d8b22c5fc6f0e86ff7bb40b0d354d7322c217d04681544880b0802b14"
+    },
+    {
       "id": "openrouter:grok-45",
       "url": "profiles/openrouter/grok-45.json",
       "hash": "d57698af3e65d391f2dd3d8664732c675906075af2453dcacd6f2d9196c1b540"
@@ -1450,9 +1545,19 @@
       "hash": "2939b082383e2b7add2f7862e903cd52abff9bcd0b84b6ff76d2d31dfd15de9b"
     },
     {
+      "id": "openrouter:kimi-k31-pro",
+      "url": "profiles/openrouter/kimi-k31-pro.json",
+      "hash": "7a815b483ed54a1239265f2e714c3265235d3a4e383928840f2e684c0f8ab7ad"
+    },
+    {
       "id": "openrouter:minimax-m3",
       "url": "profiles/openrouter/minimax-m3.json",
       "hash": "931328b2e02ea4683ad542df533d6707b37d66c3b620cd72bdaf50eb96d970fb"
+    },
+    {
+      "id": "openrouter:minimax-m4",
+      "url": "profiles/openrouter/minimax-m4.json",
+      "hash": "1f14fb33bdda1531f7fc4a89ddd23c74a257c91cfb423a51c250228b67dcfce5"
     },
     {
       "id": "openrouter:openai-compatible",
@@ -1478,6 +1583,21 @@
       "id": "openrouter:qwen38-max",
       "url": "profiles/openrouter/qwen38-max.json",
       "hash": "0671e432c1c554fe46f9d3306400545b0be5b18a49a4341aeb8156c9e7587b57"
+    },
+    {
+      "id": "openrouter:qwen4-35b-a3b",
+      "url": "profiles/openrouter/qwen4-35b-a3b.json",
+      "hash": "9399fa7e1c55098045bdc08f198276e4d166f1c106d3529752fb28b8d73b4e16"
+    },
+    {
+      "id": "openrouter:qwen4-max",
+      "url": "profiles/openrouter/qwen4-max.json",
+      "hash": "0366ee575e8938cf8bd0dbd335cbb787c2182fab561f958f534df60445c6aea7"
+    },
+    {
+      "id": "openrouter:solar-mini-45",
+      "url": "profiles/openrouter/solar-mini-45.json",
+      "hash": "1e158b8a222841f02cea037e9e836602b59c7578dc535363214b3810d86825cf"
     },
     {
       "id": "square1:deepseek-v4-flash-0731",
@@ -1675,6 +1795,11 @@
       "hash": "bb7f67df2a10a91a245b154f73ffff93e19b3c35ec9323586963f5a7c5b4f50d"
     },
     {
+      "id": "vercel:glm-54",
+      "url": "profiles/vercel/glm-54.json",
+      "hash": "5f58c15a317ffcb5ce6c20f21b1363e4238a1a935f9aba78d6301cd1280b050b"
+    },
+    {
       "id": "vercel:gpt-5-mini",
       "url": "profiles/vercel/gpt-5-mini.json",
       "hash": "e8c014841c4fe99465be2fe57916623116d1503c04ed2ab29908551ab4d462ac"
@@ -1775,6 +1900,11 @@
       "hash": "45bec866c311c50bfa3a3985fea57c2520b5566db9a492314843803db1a48200"
     },
     {
+      "id": "vercel:gpt-63-astra",
+      "url": "profiles/vercel/gpt-63-astra.json",
+      "hash": "e8f3f00c3294eb4e9947a17a8ce0c75833739393f91525961e865e80e815f785"
+    },
+    {
       "id": "vercel:grok-45",
       "url": "profiles/vercel/grok-45.json",
       "hash": "f8eda538d3bbc03a98237c2b81b544e3beb96396f920279ebbdc57d411e71870"
@@ -1795,9 +1925,19 @@
       "hash": "ef4accf6656ef1f1dd433b13451f348446a2efbaa4384f7dc2a499532d4b90bc"
     },
     {
+      "id": "vercel:kimi-k31-pro",
+      "url": "profiles/vercel/kimi-k31-pro.json",
+      "hash": "cf8979e811a1b223ce0b021ff3821c0d6960eaaf819b6729ad93e170119ebe86"
+    },
+    {
       "id": "vercel:minimax-m3",
       "url": "profiles/vercel/minimax-m3.json",
       "hash": "44a2731faf35a94ddec6ad856b3b1077d2937915b5479e3737ca8e9e35f6b5b3"
+    },
+    {
+      "id": "vercel:minimax-m4",
+      "url": "profiles/vercel/minimax-m4.json",
+      "hash": "9a965ef092cdf21d3709437c5076a8f2d869b3ebb12318889f0470fd335fdba4"
     },
     {
       "id": "vercel:openai-compatible",
@@ -1823,6 +1963,16 @@
       "id": "vercel:qwen38-max",
       "url": "profiles/vercel/qwen38-max.json",
       "hash": "5ef782f010615f55dd65ab04280cabfe4116822f7a692524bb565aa926cb713a"
+    },
+    {
+      "id": "vercel:qwen4-35b-a3b",
+      "url": "profiles/vercel/qwen4-35b-a3b.json",
+      "hash": "084466abc61b7faef2502baa3992f784a84e319b841d8fbebfcadce9d03863b3"
+    },
+    {
+      "id": "vercel:qwen4-max",
+      "url": "profiles/vercel/qwen4-max.json",
+      "hash": "e0ee7400734751229dea1917a5edec248b1832a1d84f682a13a7b01b2603e093"
     },
     {
       "id": "vertex-gemini-native:flash",
