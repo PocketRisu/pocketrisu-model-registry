@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "hash": "918d2ef1363fae22761f835f6cf31f0377e30009cfbb5b43442c6ce8877838f3",
+  "hash": "94c01b6a8693765100a6579ced300684d9f2ec90451c405e7a6f894f6289a384",
   "baseProviders": [
     {
       "id": "anthropic-compatible",
@@ -353,6 +353,11 @@
       "id": "google:gemini-4-neon",
       "url": "profiles/google/gemini-4-neon.json",
       "hash": "8247449bebe780bd522bfdc84bd746573088a7f06568fd75abbc04c161fcabe9"
+    },
+    {
+      "id": "google:gemini-helium",
+      "url": "profiles/google/gemini-helium.json",
+      "hash": "be28d26401c33547eee6252c11339d727d26425b593feaa17b2dc940c689a0e6"
     },
     {
       "id": "google:gemma-4-26b",
@@ -1395,6 +1400,11 @@
       "hash": "56568d6d4dbaf9686a235dd8b3b7f956ccb1f091a963aad6c952546531621c19"
     },
     {
+      "id": "openrouter:gemini-helium",
+      "url": "profiles/openrouter/gemini-helium.json",
+      "hash": "10630a4d9a88c06477f18ebb2eff517ed91ba757865b50d43a923351b24cc4f2"
+    },
+    {
       "id": "openrouter:gemma-4-26b",
       "url": "profiles/openrouter/gemma-4-26b.json",
       "hash": "782a24a45379c4b9a94e1e9d0043d41e550cc8297544da178c3aa24e0463ff92"
@@ -1770,6 +1780,11 @@
       "hash": "c343a72aa0fb77c0af5fabdf0b0ef3d15e1a27f1ba8bb973b7a66253d7f65c2d"
     },
     {
+      "id": "vercel:gemini-helium",
+      "url": "profiles/vercel/gemini-helium.json",
+      "hash": "e99b13654fd3b44c1981b9100352fff96e040a67ff923b9c449a007453445018"
+    },
+    {
       "id": "vercel:gemma-4-26b",
       "url": "profiles/vercel/gemma-4-26b.json",
       "hash": "26b10496d9d3de7dc5b02a3e05e9c062fdbc18cc29cd97b98eb22eacb4cc844a"
@@ -2053,6 +2068,11 @@
       "id": "vertex-gemini-native:gemini-4-neon",
       "url": "profiles/vertex-gemini-native/gemini-4-neon.json",
       "hash": "e01a7ffcc3f79c30b3c3450bdc47d54215dfa9de9f0692e56e655f9d102362eb"
+    },
+    {
+      "id": "vertex-gemini-native:gemini-helium",
+      "url": "profiles/vertex-gemini-native/gemini-helium.json",
+      "hash": "a4ec9c8379a0d10ec10b9b1bf5365a10218dbba82f19e9cc004240a439ef87d8"
     },
     {
       "id": "vertex-gemini-native:pro",

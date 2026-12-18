@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "hash": "918d2ef1363fae22761f835f6cf31f0377e30009cfbb5b43442c6ce8877838f3",
+  "hash": "94c01b6a8693765100a6579ced300684d9f2ec90451c405e7a6f894f6289a384",
   "baseProviders": {
     "anthropic-compatible": {
       "id": "anthropic-compatible",
@@ -20371,6 +20371,347 @@
         "maxOutputTokens": 65536,
         "sourceUrls": [
           "https://aistudio.google.com/docs/models/gemini-4-neon"
+        ]
+      },
+      "recommendedTokenizer": "gemma",
+      "profileStatus": "current"
+    },
+    "google:gemini-helium": {
+      "id": "google:gemini-helium",
+      "version": 1,
+      "displayName": "Gemini Helium",
+      "displayNameI18n": {
+        "ko": "Gemini Helium"
+      },
+      "providerBaseId": "google",
+      "description": "Gemini Helium via Google AI Studio (generateContent).",
+      "descriptionI18n": {
+        "ko": "Gemini Helium (Google AI Studio, generateContent)."
+      },
+      "tags": [
+        "google",
+        "gemini",
+        "reasoning",
+        "vision"
+      ],
+      "sortOrder": 291,
+      "modelId": "gemini-helium",
+      "updatedAt": 1797616209896,
+      "endpoint": {
+        "kind": "static",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models"
+      },
+      "auth": {
+        "kind": "x-goog-api-key",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "modelId",
+          "type": "string",
+          "label": "Model ID",
+          "description": "Gemini model identifier.",
+          "required": true,
+          "enum": [
+            {
+              "value": "gemini-helium",
+              "label": "Gemini Helium"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "model"
+          },
+          "descriptionI18n": {
+            "ko": "Gemini 모델 ID."
+          }
+        },
+        {
+          "key": "maxOutputTokens",
+          "type": "integer",
+          "label": "Max Output Tokens",
+          "min": 1,
+          "max": 65536,
+          "mapsTo": {
+            "target": "body",
+            "path": "generationConfig.maxOutputTokens"
+          },
+          "default": 32768
+        },
+        {
+          "key": "stopSequences",
+          "type": "stringArray",
+          "label": "Stop Sequences",
+          "mapsTo": {
+            "target": "body",
+            "path": "generationConfig.stopSequences"
+          }
+        },
+        {
+          "key": "seed",
+          "type": "integer",
+          "label": "Seed",
+          "mapsTo": {
+            "target": "body",
+            "path": "generationConfig.seed"
+          }
+        },
+        {
+          "key": "thinkingLevel",
+          "type": "string",
+          "label": "Thinking Level",
+          "enum": [
+            {
+              "value": "minimal",
+              "label": "Minimal"
+            },
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra High"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "generationConfig.thinkingConfig.thinkingLevel"
+          }
+        },
+        {
+          "key": "includeThoughts",
+          "type": "boolean",
+          "label": "Include Thoughts",
+          "default": false,
+          "mapsTo": {
+            "target": "body",
+            "path": "generationConfig.thinkingConfig.includeThoughts"
+          }
+        },
+        {
+          "key": "responseMimeType",
+          "type": "string",
+          "label": "Response Mime Type",
+          "enum": [
+            {
+              "value": "text/plain",
+              "label": "Text"
+            },
+            {
+              "value": "application/json",
+              "label": "JSON"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "generationConfig.responseMimeType"
+          }
+        },
+        {
+          "key": "responseSchema",
+          "type": "json",
+          "label": "Response Schema",
+          "mapsTo": {
+            "target": "body",
+            "path": "generationConfig.responseSchema"
+          }
+        },
+        {
+          "key": "responseLogprobs",
+          "type": "boolean",
+          "label": "Response Logprobs",
+          "default": false,
+          "mapsTo": {
+            "target": "body",
+            "path": "generationConfig.responseLogprobs"
+          }
+        },
+        {
+          "key": "logprobs",
+          "type": "integer",
+          "label": "Top Logprobs",
+          "min": 1,
+          "max": 20,
+          "mapsTo": {
+            "target": "body",
+            "path": "generationConfig.logprobs"
+          }
+        },
+        {
+          "key": "safetySettings",
+          "type": "json",
+          "label": "Safety Settings",
+          "mapsTo": {
+            "target": "body",
+            "path": "safetySettings"
+          }
+        }
+      ],
+      "uiSchema": {
+        "groups": [
+          {
+            "id": "credentials",
+            "label": "Credentials",
+            "order": 1,
+            "labelI18n": {
+              "ko": "인증 정보"
+            }
+          },
+          {
+            "id": "model",
+            "label": "Model",
+            "order": 2,
+            "labelI18n": {
+              "ko": "모델"
+            }
+          },
+          {
+            "id": "generation",
+            "label": "Generation",
+            "order": 3,
+            "labelI18n": {
+              "ko": "생성"
+            }
+          },
+          {
+            "id": "reasoning",
+            "label": "Reasoning",
+            "order": 4,
+            "labelI18n": {
+              "ko": "추론"
+            }
+          },
+          {
+            "id": "output",
+            "label": "Output",
+            "order": 5,
+            "labelI18n": {
+              "ko": "출력"
+            }
+          }
+        ],
+        "fields": [
+          {
+            "key": "apiKey",
+            "widget": "secret",
+            "visibility": "basic",
+            "group": "credentials",
+            "order": 1
+          },
+          {
+            "key": "modelId",
+            "widget": "combobox",
+            "visibility": "basic",
+            "group": "model",
+            "order": 1
+          },
+          {
+            "key": "maxOutputTokens",
+            "widget": "slider",
+            "visibility": "basic",
+            "group": "generation",
+            "order": 2
+          },
+          {
+            "key": "stopSequences",
+            "widget": "string-array",
+            "visibility": "advanced",
+            "group": "generation",
+            "order": 5
+          },
+          {
+            "key": "seed",
+            "widget": "number-input",
+            "visibility": "advanced",
+            "group": "generation",
+            "order": 6
+          },
+          {
+            "key": "thinkingLevel",
+            "widget": "select",
+            "visibility": "basic",
+            "group": "reasoning",
+            "order": 1
+          },
+          {
+            "key": "includeThoughts",
+            "widget": "toggle",
+            "visibility": "advanced",
+            "group": "reasoning",
+            "order": 2
+          },
+          {
+            "key": "responseMimeType",
+            "widget": "select",
+            "visibility": "advanced",
+            "group": "output",
+            "order": 1
+          },
+          {
+            "key": "responseSchema",
+            "widget": "json",
+            "visibility": "advanced",
+            "group": "output",
+            "order": 2
+          },
+          {
+            "key": "responseLogprobs",
+            "widget": "toggle",
+            "visibility": "advanced",
+            "group": "output",
+            "order": 3
+          },
+          {
+            "key": "logprobs",
+            "widget": "number-input",
+            "visibility": "advanced",
+            "group": "output",
+            "order": 4,
+            "showIf": {
+              "key": "responseLogprobs",
+              "equals": true
+            }
+          },
+          {
+            "key": "safetySettings",
+            "widget": "json",
+            "visibility": "advanced",
+            "group": "output",
+            "order": 5
+          }
+        ]
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://aistudio.google.com/docs/models/gemini-helium",
+        "https://aistudio.google.com/docs/whats-new-gemini-helium",
+        "https://aistudio.google.com/docs/latest-model",
+        "https://aistudio.google.com/api-reference/generate-content"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 65536,
+        "sourceUrls": [
+          "https://aistudio.google.com/docs/models/gemini-helium"
         ]
       },
       "recommendedTokenizer": "gemma",
@@ -43034,6 +43375,170 @@
       "recommendedTokenizer": "gemma",
       "profileStatus": "current"
     },
+    "openrouter:gemini-helium": {
+      "id": "openrouter:gemini-helium",
+      "version": 1,
+      "updatedAt": 1797616209896,
+      "displayName": "Gemini Helium",
+      "displayNameI18n": {
+        "ko": "Gemini Helium"
+      },
+      "providerBaseId": "openrouter",
+      "description": "Gemini Helium via OpenRouter (google/gemini-helium).",
+      "descriptionI18n": {
+        "ko": "Gemini Helium (OpenRouter, google/gemini-helium)."
+      },
+      "tags": [
+        "openrouter",
+        "gemini"
+      ],
+      "sortOrder": 565,
+      "modelId": "google/gemini-helium",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://openrouter.ai/api/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "max_tokens",
+          "type": "integer",
+          "label": "Max Tokens",
+          "min": 1,
+          "mapsTo": {
+            "target": "body",
+            "path": "max_tokens"
+          },
+          "default": 32768,
+          "max": 65536
+        },
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "description": "Forward reasoning hints to compatible models.",
+          "enum": [
+            {
+              "value": "minimal",
+              "label": "Minimal"
+            },
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra High"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning.effort"
+          },
+          "descriptionI18n": {
+            "ko": "호환 모델에 reasoning 힌트를 전달합니다."
+          }
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": [
+          {
+            "key": "temperature",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 1
+          },
+          {
+            "key": "top_p",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 3
+          },
+          {
+            "key": "top_k",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 4
+          },
+          {
+            "key": "min_p",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 5
+          },
+          {
+            "key": "top_a",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 6
+          },
+          {
+            "key": "frequency_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 7
+          },
+          {
+            "key": "presence_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 8
+          },
+          {
+            "key": "repetition_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 9
+          }
+        ]
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://openrouter.ai/api/v1/models",
+        "https://openrouter.ai/docs",
+        "https://aistudio.google.com/docs/whats-new-gemini-helium"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1048576,
+        "sourceUrls": [
+          "https://openrouter.ai/api/v1/models",
+          "https://aistudio.google.com/docs/models/gemini-helium"
+        ],
+        "maxOutputTokens": 65536
+      },
+      "recommendedTokenizer": "gemma",
+      "profileStatus": "current"
+    },
     "openrouter:gemma-4-26b": {
       "id": "openrouter:gemma-4-26b",
       "version": 1,
@@ -47873,6 +48378,142 @@
       "recommendedTokenizer": "gemma",
       "profileStatus": "current"
     },
+    "vercel:gemini-helium": {
+      "id": "vercel:gemini-helium",
+      "version": 1,
+      "updatedAt": 1797616209896,
+      "displayName": "Gemini Helium",
+      "displayNameI18n": {
+        "ko": "Gemini Helium"
+      },
+      "providerBaseId": "vercel",
+      "description": "Gemini Helium via Vercel AI Gateway (google/gemini-helium).",
+      "descriptionI18n": {
+        "ko": "Gemini Helium (Vercel AI Gateway, google/gemini-helium)."
+      },
+      "tags": [
+        "vercel",
+        "gemini"
+      ],
+      "sortOrder": 603,
+      "modelId": "google/gemini-helium",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://ai-gateway.vercel.sh/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "description": "Reasoning depth. The gateway maps this to each model's native thinking config (e.g. Gemini thinkingLevel/thinkingBudget, OpenAI reasoning effort).",
+          "enum": [
+            {
+              "value": "minimal",
+              "label": "Minimal"
+            },
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra High"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning.effort"
+          },
+          "descriptionI18n": {
+            "ko": "추론(사고) 강도. 게이트웨이가 모델별 thinking 설정(Gemini thinkingLevel/thinkingBudget, OpenAI reasoning effort 등)으로 변환합니다."
+          }
+        },
+        {
+          "key": "max_tokens",
+          "type": "integer",
+          "label": "Max Tokens",
+          "min": 1,
+          "mapsTo": {
+            "target": "body",
+            "path": "max_tokens"
+          },
+          "default": 32768,
+          "max": 65536
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": [
+          {
+            "key": "temperature",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 1
+          },
+          {
+            "key": "top_p",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 3
+          },
+          {
+            "key": "frequency_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 4
+          },
+          {
+            "key": "presence_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 5
+          }
+        ]
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://ai-gateway.vercel.sh/v1/models",
+        "https://vercel.com/docs/ai-gateway",
+        "https://aistudio.google.com/docs/whats-new-gemini-helium"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1048576,
+        "sourceUrls": [
+          "https://ai-gateway.vercel.sh/v1/models",
+          "https://aistudio.google.com/docs/models/gemini-helium"
+        ],
+        "maxOutputTokens": 65536
+      },
+      "recommendedTokenizer": "gemma",
+      "profileStatus": "current"
+    },
     "vercel:gemma-4-26b": {
       "id": "vercel:gemma-4-26b",
       "version": 1,
@@ -51761,6 +52402,146 @@
         "maxOutputTokens": 65536
       }
     },
+    "vertex-gemini-native:gemini-helium": {
+      "id": "vertex-gemini-native:gemini-helium",
+      "version": 1,
+      "updatedAt": 1797616209896,
+      "displayName": "Vertex AI - Gemini Helium",
+      "providerBaseId": "vertex-gemini-native",
+      "description": "Gemini Helium on Vertex AI (native generateContent). Available to verified enterprise customers in select regions.",
+      "modelId": "gemini-helium",
+      "endpoint": {
+        "kind": "vertex-gemini"
+      },
+      "auth": {
+        "kind": "google-service-account",
+        "fields": [
+          "serviceAccountJson"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "maxOutputTokens",
+          "type": "integer",
+          "label": "Max Output Tokens",
+          "min": 1,
+          "max": 65536,
+          "default": 32768,
+          "mapsTo": {
+            "target": "body",
+            "path": "generationConfig.maxOutputTokens"
+          }
+        },
+        {
+          "key": "thinkingLevel",
+          "type": "string",
+          "label": "Thinking Level",
+          "enum": [
+            {
+              "value": "minimal",
+              "label": "Minimal"
+            },
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra High"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "generationConfig.thinkingConfig.thinkingLevel"
+          }
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": [
+          {
+            "key": "temperature",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 1
+          },
+          {
+            "key": "topP",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 3
+          },
+          {
+            "key": "topK",
+            "widget": "number-input",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 4
+          },
+          {
+            "key": "presencePenalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 5
+          },
+          {
+            "key": "frequencyPenalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 6
+          }
+        ]
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://docs.cloud.google.com/gemini/platform/models/gemini/helium",
+        "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/model-reference/inference",
+        "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/reference/rest/v1/projects.locations.publishers.models/streamGenerateContent"
+      ],
+      "tags": [
+        "vertex",
+        "google",
+        "gemini",
+        "reasoning",
+        "vision"
+      ],
+      "sortOrder": 847,
+      "displayNameI18n": {
+        "ko": "Vertex AI - Gemini Helium"
+      },
+      "descriptionI18n": {
+        "ko": "Vertex AI의 Gemini Helium (네이티브 generateContent). 일부 지역의 인증된 기업 고객만 사용할 수 있습니다."
+      },
+      "recommendedTokenizer": "gemma",
+      "profileStatus": "current",
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1048576,
+        "maxOutputTokens": 65536,
+        "sourceUrls": [
+          "https://docs.cloud.google.com/gemini/platform/models/gemini/helium"
+        ]
+      }
+    },
     "vertex-gemini-native:pro": {
       "id": "vertex-gemini-native:pro",
       "version": 5,
@@ -52345,6 +53126,7 @@
     "google:gemini-4-carbon": "d47a252e1eaad917e09b73a4d5d5f4793dc220e53c623050cc3259efe60c2161",
     "google:gemini-4-hydrogen": "841934c1f5502b86d870839dce38cebdf6bdbd528033a6c5d78a69775e12ad96",
     "google:gemini-4-neon": "8247449bebe780bd522bfdc84bd746573088a7f06568fd75abbc04c161fcabe9",
+    "google:gemini-helium": "be28d26401c33547eee6252c11339d727d26425b593feaa17b2dc940c689a0e6",
     "google:gemma-4-26b": "72bb15253ca691aecfe4e74e33b25a80b57ed0526062d1b8f6442c1942c3cc33",
     "google:gemma-4-31b": "2d6523a4e467d9900d6f1bb9da62bb9b2dbb75df7fa7effd59d28cf4cb29cd13",
     "lightning-ai:claude-fable-5": "ee09d68bb04c0a5e448f6c2b5f6589ef50b98ed706207b079a7d6482bcd78285",
@@ -52553,6 +53335,7 @@
     "openrouter:gemini-4-carbon": "326f6762b474a1b08b1a4b146c4e9baa9cf4bda0d0ae0715464d94271ad4c097",
     "openrouter:gemini-4-hydrogen": "3b13a7563e7221c7e9539226a1445fb9baa147d936ebc150f23aa1ba21c3b52d",
     "openrouter:gemini-4-neon": "56568d6d4dbaf9686a235dd8b3b7f956ccb1f091a963aad6c952546531621c19",
+    "openrouter:gemini-helium": "10630a4d9a88c06477f18ebb2eff517ed91ba757865b50d43a923351b24cc4f2",
     "openrouter:gemma-4-26b": "782a24a45379c4b9a94e1e9d0043d41e550cc8297544da178c3aa24e0463ff92",
     "openrouter:gemma-4-31b": "189d5411dd94a5daf1eb3e4f59d11e579666bc22f087eba76bb92b405bcad59b",
     "openrouter:glm-51": "ea2059292affa92758f12811fb8243250c0ee577887a50d0c9b5dbd8c8e355cf",
@@ -52628,6 +53411,7 @@
     "vercel:gemini-4-carbon": "be6b7d8f56dca36a0d2a78f0b8e4d68b20e62003013217e5d00db50caa6f7579",
     "vercel:gemini-4-hydrogen": "e60b0cac227a31f9d3c7655e63e647c78a1b6fa963100c3f15bff5ec937e687b",
     "vercel:gemini-4-neon": "c343a72aa0fb77c0af5fabdf0b0ef3d15e1a27f1ba8bb973b7a66253d7f65c2d",
+    "vercel:gemini-helium": "e99b13654fd3b44c1981b9100352fff96e040a67ff923b9c449a007453445018",
     "vercel:gemma-4-26b": "26b10496d9d3de7dc5b02a3e05e9c062fdbc18cc29cd97b98eb22eacb4cc844a",
     "vercel:gemma-4-31b": "beda0439bad645a0a7ddc2d9c3b8c258523050338d2375f5bd5ab44eb95065eb",
     "vercel:glm-51": "5f8e7ffd9c42778b7d2b634ca26d8b390d583f0a01173c302319a1ca86be9859",
@@ -52685,6 +53469,7 @@
     "vertex-gemini-native:gemini-4-carbon": "ad7fe8282aed5527121d65c952e81b7eb288a4cbf3c643a15279c9268f893639",
     "vertex-gemini-native:gemini-4-hydrogen": "ffa198da75c00f02e7ae747e87eb5328de6eb79ac2f10cc8384201f7da56fb53",
     "vertex-gemini-native:gemini-4-neon": "e01a7ffcc3f79c30b3c3450bdc47d54215dfa9de9f0692e56e655f9d102362eb",
+    "vertex-gemini-native:gemini-helium": "a4ec9c8379a0d10ec10b9b1bf5365a10218dbba82f19e9cc004240a439ef87d8",
     "vertex-gemini-native:pro": "1ed1cb71d120cd587c561603e24b513184ec7c19fc507ff71b5f1d1a30bf206f",
     "vertex-openai:standard": "e30fb7489f1c8b759cb8794a0a49260bfe97920cc68224844e46295b18d7cc98",
     "wellspring:deepseek-v32-marp": "642af5c20e8d563d6c60fe275de6b8b82a1575a7e14957215a979e831695b821",
