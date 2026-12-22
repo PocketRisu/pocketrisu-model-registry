@@ -1,10 +1,10 @@
 {
   "schemaVersion": 4,
-  "hash": "94c01b6a8693765100a6579ced300684d9f2ec90451c405e7a6f894f6289a384",
+  "hash": "f8f97e721833998a64cce98ffe4d602f27d0729d2edc0ed551b07a8c15142f42",
   "baseProviders": {
     "anthropic-compatible": {
       "id": "anthropic-compatible",
-      "version": 6,
+      "version": 7,
       "displayName": "Anthropic Compatible (Custom)",
       "adapterKind": "anthropic-messages",
       "authKinds": [
@@ -57,6 +57,14 @@
           "description": "Model identifier accepted by the upstream endpoint (e.g. claude-fable-5). Suggestions are first-party Claude IDs; any value the upstream accepts can be typed.",
           "required": true,
           "enum": [
+            {
+              "value": "claude-opus-5-6",
+              "label": "Claude Opus 5.6"
+            },
+            {
+              "value": "claude-sonnet-5-6",
+              "label": "Claude Sonnet 5.6"
+            },
             {
               "value": "claude-fable-5-2",
               "label": "Claude Fable 5.2"
@@ -9715,6 +9723,305 @@
       "recommendedTokenizer": "claude",
       "profileStatus": "current"
     },
+    "anthropic:opus-56": {
+      "id": "anthropic:opus-56",
+      "version": 1,
+      "updatedAt": 1797959579201,
+      "displayName": "Claude Opus 5.6",
+      "displayNameI18n": {
+        "ko": "Claude Opus 5.6"
+      },
+      "providerBaseId": "anthropic",
+      "description": "Claude Opus 5.6 via the Anthropic Messages API. Adaptive thinking is always on (thinking cannot be disabled); control depth with effort. Requires 30-day data retention unless your organization qualifies for zero data retention.",
+      "descriptionI18n": {
+        "ko": "Claude Opus 5.6 (Anthropic Messages API). 적응형 thinking 상시 활성(비활성화 불가), effort로 추론 강도 조절. 데이터 무보존 적용 대상이 아닌 조직은 30일 데이터 보존이 필요합니다."
+      },
+      "tags": [
+        "anthropic",
+        "claude",
+        "opus",
+        "reasoning",
+        "long-context"
+      ],
+      "sortOrder": 191,
+      "modelId": "claude-opus-5-6",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://api.anthropic.com/v1/messages"
+      },
+      "auth": {
+        "kind": "x-api-key",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {
+        "max_tokens": 16384
+      },
+      "schema": [
+        {
+          "key": "modelId",
+          "type": "string",
+          "label": "Model ID",
+          "description": "Claude model identifier.",
+          "required": true,
+          "enum": [
+            {
+              "value": "claude-opus-5-6",
+              "label": "Claude Opus 5.6"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "model"
+          },
+          "descriptionI18n": {
+            "ko": "Claude 모델 ID."
+          }
+        },
+        {
+          "key": "max_tokens",
+          "type": "integer",
+          "label": "Max Tokens",
+          "min": 1,
+          "max": 128000,
+          "mapsTo": {
+            "target": "body",
+            "path": "max_tokens"
+          },
+          "default": 16384
+        },
+        {
+          "key": "thinking_type",
+          "type": "string",
+          "label": "Thinking Mode",
+          "description": "Adaptive thinking is always on for Claude Opus 5.6; it cannot be disabled.",
+          "enum": [
+            {
+              "value": "adaptive",
+              "label": "Adaptive"
+            }
+          ],
+          "default": "adaptive",
+          "mapsTo": {
+            "target": "body",
+            "path": "thinking.type"
+          },
+          "descriptionI18n": {
+            "ko": "Claude Opus 5.6는 적응형 thinking이 상시 활성이며 비활성화할 수 없습니다."
+          }
+        },
+        {
+          "key": "effort",
+          "type": "string",
+          "label": "Thinking Effort",
+          "enum": [
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "output_config.effort"
+          }
+        },
+        {
+          "key": "thinking_display",
+          "type": "string",
+          "label": "Thinking Display",
+          "enum": [
+            {
+              "value": "summarized",
+              "label": "Summarized"
+            },
+            {
+              "value": "omitted",
+              "label": "Omitted"
+            }
+          ],
+          "default": "summarized",
+          "mapsTo": {
+            "target": "body",
+            "path": "thinking.display"
+          },
+          "description": "Summarized returns a readable summary of the thinking; Omitted returns thinking blocks with empty text (faster first token, same cost). The API default on this model is Omitted.",
+          "descriptionI18n": {
+            "ko": "Summarized는 thinking 요약 텍스트를 돌려주고, Omitted는 텍스트 없이 빈 thinking 블록만 돌려줍니다(첫 토큰이 빨라지고 비용은 같음). 이 모델의 API 기본값은 Omitted입니다."
+          }
+        },
+        {
+          "key": "service_tier",
+          "type": "string",
+          "label": "Service Tier",
+          "enum": [
+            {
+              "value": "auto",
+              "label": "Auto"
+            },
+            {
+              "value": "standard_only",
+              "label": "Standard only"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "service_tier"
+          }
+        },
+        {
+          "key": "user_id",
+          "type": "string",
+          "label": "User ID (metadata)",
+          "mapsTo": {
+            "target": "body",
+            "path": "metadata.user_id"
+          }
+        }
+      ],
+      "uiSchema": {
+        "groups": [
+          {
+            "id": "credentials",
+            "label": "Credentials",
+            "order": 1,
+            "labelI18n": {
+              "ko": "인증 정보"
+            }
+          },
+          {
+            "id": "model",
+            "label": "Model",
+            "order": 2,
+            "labelI18n": {
+              "ko": "모델"
+            }
+          },
+          {
+            "id": "generation",
+            "label": "Generation",
+            "order": 3,
+            "labelI18n": {
+              "ko": "생성"
+            }
+          },
+          {
+            "id": "reasoning",
+            "label": "Reasoning",
+            "order": 4,
+            "labelI18n": {
+              "ko": "추론"
+            }
+          },
+          {
+            "id": "control",
+            "label": "Control",
+            "order": 5,
+            "labelI18n": {
+              "ko": "요청 제어"
+            }
+          }
+        ],
+        "fields": [
+          {
+            "key": "apiKey",
+            "widget": "secret",
+            "visibility": "basic",
+            "group": "credentials",
+            "order": 1
+          },
+          {
+            "key": "modelId",
+            "widget": "combobox",
+            "visibility": "basic",
+            "group": "model",
+            "order": 1
+          },
+          {
+            "key": "max_tokens",
+            "widget": "slider",
+            "visibility": "basic",
+            "group": "generation",
+            "order": 1
+          },
+          {
+            "key": "thinking_type",
+            "widget": "select",
+            "visibility": "basic",
+            "group": "reasoning",
+            "order": 1
+          },
+          {
+            "key": "effort",
+            "widget": "select",
+            "visibility": "basic",
+            "group": "reasoning",
+            "order": 2
+          },
+          {
+            "key": "thinking_display",
+            "widget": "select",
+            "visibility": "advanced",
+            "group": "reasoning",
+            "order": 3
+          },
+          {
+            "key": "service_tier",
+            "widget": "select",
+            "visibility": "advanced",
+            "group": "control",
+            "order": 1
+          },
+          {
+            "key": "user_id",
+            "widget": "text",
+            "visibility": "advanced",
+            "group": "control",
+            "order": 2
+          }
+        ]
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+        "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+        "https://platform.claude.com/docs/en/about-claude/models/overview",
+        "https://platform.claude.com/docs/en/build-with-claude/effort",
+        "https://platform.claude.com/docs/en/build-with-claude/thinking"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": 128000,
+        "sourceUrls": [
+          "https://platform.claude.com/docs/en/about-claude/models/overview"
+        ]
+      },
+      "recommendedTokenizer": "claude",
+      "profileStatus": "current"
+    },
     "anthropic:sonnet-4": {
       "id": "anthropic:sonnet-4",
       "version": 2,
@@ -11208,10 +11515,309 @@
       "recommendedTokenizer": "claude",
       "profileStatus": "current"
     },
+    "anthropic:sonnet-56": {
+      "id": "anthropic:sonnet-56",
+      "version": 1,
+      "updatedAt": 1797959579201,
+      "displayName": "Claude Sonnet 5.6",
+      "displayNameI18n": {
+        "ko": "Claude Sonnet 5.6"
+      },
+      "providerBaseId": "anthropic",
+      "description": "Claude Sonnet 5.6 via the Anthropic Messages API. Adaptive thinking is always on (thinking cannot be disabled); control depth with effort.",
+      "descriptionI18n": {
+        "ko": "Claude Sonnet 5.6 (Anthropic Messages API). 적응형 thinking 상시 활성(비활성화 불가), effort로 추론 강도 조절."
+      },
+      "tags": [
+        "anthropic",
+        "claude",
+        "sonnet",
+        "reasoning",
+        "long-context"
+      ],
+      "sortOrder": 192,
+      "modelId": "claude-sonnet-5-6",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://api.anthropic.com/v1/messages"
+      },
+      "auth": {
+        "kind": "x-api-key",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {
+        "max_tokens": 16384
+      },
+      "schema": [
+        {
+          "key": "modelId",
+          "type": "string",
+          "label": "Model ID",
+          "description": "Claude model identifier.",
+          "required": true,
+          "enum": [
+            {
+              "value": "claude-sonnet-5-6",
+              "label": "Claude Sonnet 5.6"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "model"
+          },
+          "descriptionI18n": {
+            "ko": "Claude 모델 ID."
+          }
+        },
+        {
+          "key": "max_tokens",
+          "type": "integer",
+          "label": "Max Tokens",
+          "min": 1,
+          "max": 128000,
+          "mapsTo": {
+            "target": "body",
+            "path": "max_tokens"
+          },
+          "default": 16384
+        },
+        {
+          "key": "thinking_type",
+          "type": "string",
+          "label": "Thinking Mode",
+          "description": "Adaptive thinking is always on for Claude Sonnet 5.6; it cannot be disabled.",
+          "enum": [
+            {
+              "value": "adaptive",
+              "label": "Adaptive"
+            }
+          ],
+          "default": "adaptive",
+          "mapsTo": {
+            "target": "body",
+            "path": "thinking.type"
+          },
+          "descriptionI18n": {
+            "ko": "Claude Sonnet 5.6는 적응형 thinking이 상시 활성이며 비활성화할 수 없습니다."
+          }
+        },
+        {
+          "key": "effort",
+          "type": "string",
+          "label": "Thinking Effort",
+          "enum": [
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "output_config.effort"
+          }
+        },
+        {
+          "key": "thinking_display",
+          "type": "string",
+          "label": "Thinking Display",
+          "enum": [
+            {
+              "value": "summarized",
+              "label": "Summarized"
+            },
+            {
+              "value": "omitted",
+              "label": "Omitted"
+            }
+          ],
+          "default": "summarized",
+          "mapsTo": {
+            "target": "body",
+            "path": "thinking.display"
+          },
+          "description": "Summarized returns a readable summary of the thinking; Omitted returns thinking blocks with empty text (faster first token, same cost). The API default on this model is Omitted.",
+          "descriptionI18n": {
+            "ko": "Summarized는 thinking 요약 텍스트를 돌려주고, Omitted는 텍스트 없이 빈 thinking 블록만 돌려줍니다(첫 토큰이 빨라지고 비용은 같음). 이 모델의 API 기본값은 Omitted입니다."
+          }
+        },
+        {
+          "key": "service_tier",
+          "type": "string",
+          "label": "Service Tier",
+          "enum": [
+            {
+              "value": "auto",
+              "label": "Auto"
+            },
+            {
+              "value": "standard_only",
+              "label": "Standard only"
+            }
+          ],
+          "mapsTo": {
+            "target": "body",
+            "path": "service_tier"
+          }
+        },
+        {
+          "key": "user_id",
+          "type": "string",
+          "label": "User ID (metadata)",
+          "mapsTo": {
+            "target": "body",
+            "path": "metadata.user_id"
+          }
+        }
+      ],
+      "uiSchema": {
+        "groups": [
+          {
+            "id": "credentials",
+            "label": "Credentials",
+            "order": 1,
+            "labelI18n": {
+              "ko": "인증 정보"
+            }
+          },
+          {
+            "id": "model",
+            "label": "Model",
+            "order": 2,
+            "labelI18n": {
+              "ko": "모델"
+            }
+          },
+          {
+            "id": "generation",
+            "label": "Generation",
+            "order": 3,
+            "labelI18n": {
+              "ko": "생성"
+            }
+          },
+          {
+            "id": "reasoning",
+            "label": "Reasoning",
+            "order": 4,
+            "labelI18n": {
+              "ko": "추론"
+            }
+          },
+          {
+            "id": "control",
+            "label": "Control",
+            "order": 5,
+            "labelI18n": {
+              "ko": "요청 제어"
+            }
+          }
+        ],
+        "fields": [
+          {
+            "key": "apiKey",
+            "widget": "secret",
+            "visibility": "basic",
+            "group": "credentials",
+            "order": 1
+          },
+          {
+            "key": "modelId",
+            "widget": "combobox",
+            "visibility": "basic",
+            "group": "model",
+            "order": 1
+          },
+          {
+            "key": "max_tokens",
+            "widget": "slider",
+            "visibility": "basic",
+            "group": "generation",
+            "order": 1
+          },
+          {
+            "key": "thinking_type",
+            "widget": "select",
+            "visibility": "basic",
+            "group": "reasoning",
+            "order": 1
+          },
+          {
+            "key": "effort",
+            "widget": "select",
+            "visibility": "basic",
+            "group": "reasoning",
+            "order": 2
+          },
+          {
+            "key": "thinking_display",
+            "widget": "select",
+            "visibility": "advanced",
+            "group": "reasoning",
+            "order": 3
+          },
+          {
+            "key": "service_tier",
+            "widget": "select",
+            "visibility": "advanced",
+            "group": "control",
+            "order": 1
+          },
+          {
+            "key": "user_id",
+            "widget": "text",
+            "visibility": "advanced",
+            "group": "control",
+            "order": 2
+          }
+        ]
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+        "https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide",
+        "https://platform.claude.com/docs/en/about-claude/models/overview",
+        "https://platform.claude.com/docs/en/build-with-claude/effort",
+        "https://platform.claude.com/docs/en/build-with-claude/thinking"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1000000,
+        "maxOutputTokens": 128000,
+        "sourceUrls": [
+          "https://platform.claude.com/docs/en/about-claude/models/overview"
+        ]
+      },
+      "recommendedTokenizer": "claude",
+      "profileStatus": "current"
+    },
     "anthropic-compatible:custom-noauth": {
       "id": "anthropic-compatible:custom-noauth",
       "version": 1,
-      "updatedAt": 1795078683754,
+      "updatedAt": 1797959579241,
       "displayName": "Anthropic Compatible (Custom, no auth)",
       "providerBaseId": "anthropic-compatible",
       "description": "Generic Anthropic Messages endpoint without authentication. Use for local bridges (e.g. a GitHub Copilot proxy on localhost) or any gateway that does not require an API key.",
@@ -11258,7 +11864,7 @@
     "anthropic-compatible:custom": {
       "id": "anthropic-compatible:custom",
       "version": 1,
-      "updatedAt": 1795078683754,
+      "updatedAt": 1797959579241,
       "displayName": "Anthropic Compatible (Custom)",
       "providerBaseId": "anthropic-compatible",
       "description": "Generic Anthropic Messages endpoint. Provide your own URL, key, and model id. Use for proxies that speak the Anthropic wire format (e.g. a GitHub Copilot bridge).",
@@ -23752,6 +24358,147 @@
       "recommendedTokenizer": "claude",
       "profileStatus": "current"
     },
+    "llmgateway:claude-opus-56": {
+      "id": "llmgateway:claude-opus-56",
+      "version": 1,
+      "updatedAt": 1797959579201,
+      "displayName": "Claude Opus 5.6",
+      "displayNameI18n": {
+        "ko": "Claude Opus 5.6"
+      },
+      "providerBaseId": "llmgateway",
+      "description": "Claude Opus 5.6 via LLM Gateway (claude-opus-5-6).",
+      "descriptionI18n": {
+        "ko": "Claude Opus 5.6 (LLM Gateway, claude-opus-5-6)."
+      },
+      "tags": [
+        "llmgateway",
+        "claude",
+        "opus"
+      ],
+      "sortOrder": 613,
+      "modelId": "claude-opus-5-6",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://api.llmgateway.io/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning_effort"
+          },
+          "enum": [
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ]
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": [
+          {
+            "key": "reasoning_effort",
+            "widget": "combobox",
+            "visibility": "basic",
+            "group": "generation",
+            "order": 8
+          },
+          {
+            "key": "temperature",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 1
+          },
+          {
+            "key": "top_p",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 3
+          },
+          {
+            "key": "frequency_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 4
+          },
+          {
+            "key": "presence_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 5
+          },
+          {
+            "key": "stop",
+            "widget": "string-array",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 6
+          },
+          {
+            "key": "seed",
+            "widget": "number-input",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 7
+          }
+        ]
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://docs.llmgateway.io/",
+        "https://api.llmgateway.io/v1/models",
+        "https://github.com/theopenco/llmgateway"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1000000,
+        "sourceUrls": [
+          "https://api.llmgateway.io/v1/models"
+        ],
+        "maxOutputTokens": 128000
+      },
+      "recommendedTokenizer": "claude",
+      "profileStatus": "current"
+    },
     "llmgateway:claude-sonnet-5": {
       "id": "llmgateway:claude-sonnet-5",
       "version": 1,
@@ -23870,6 +24617,147 @@
         "notesI18n": {
           "ko": "컨텍스트 길이는 LLM Gateway의 GET /v1/models 기준. 게이트웨이는 모델별 최대 출력 토큰 한도를 노출하지 않습니다."
         }
+      },
+      "recommendedTokenizer": "claude",
+      "profileStatus": "current"
+    },
+    "llmgateway:claude-sonnet-56": {
+      "id": "llmgateway:claude-sonnet-56",
+      "version": 1,
+      "updatedAt": 1797959579201,
+      "displayName": "Claude Sonnet 5.6",
+      "displayNameI18n": {
+        "ko": "Claude Sonnet 5.6"
+      },
+      "providerBaseId": "llmgateway",
+      "description": "Claude Sonnet 5.6 via LLM Gateway (claude-sonnet-5-6).",
+      "descriptionI18n": {
+        "ko": "Claude Sonnet 5.6 (LLM Gateway, claude-sonnet-5-6)."
+      },
+      "tags": [
+        "llmgateway",
+        "claude",
+        "sonnet"
+      ],
+      "sortOrder": 614,
+      "modelId": "claude-sonnet-5-6",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://api.llmgateway.io/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning_effort"
+          },
+          "enum": [
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ]
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": [
+          {
+            "key": "reasoning_effort",
+            "widget": "combobox",
+            "visibility": "basic",
+            "group": "generation",
+            "order": 8
+          },
+          {
+            "key": "temperature",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 1
+          },
+          {
+            "key": "top_p",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 3
+          },
+          {
+            "key": "frequency_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 4
+          },
+          {
+            "key": "presence_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 5
+          },
+          {
+            "key": "stop",
+            "widget": "string-array",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 6
+          },
+          {
+            "key": "seed",
+            "widget": "number-input",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 7
+          }
+        ]
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://docs.llmgateway.io/",
+        "https://api.llmgateway.io/v1/models",
+        "https://github.com/theopenco/llmgateway"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1000000,
+        "sourceUrls": [
+          "https://api.llmgateway.io/v1/models"
+        ],
+        "maxOutputTokens": 128000
       },
       "recommendedTokenizer": "claude",
       "profileStatus": "current"
@@ -26491,6 +27379,113 @@
       "recommendedTokenizer": "claude",
       "profileStatus": "current"
     },
+    "nanogpt:claude-opus-56": {
+      "id": "nanogpt:claude-opus-56",
+      "version": 1,
+      "updatedAt": 1797959579201,
+      "displayName": "Claude Opus 5.6",
+      "displayNameI18n": {
+        "ko": "Claude Opus 5.6"
+      },
+      "providerBaseId": "nanogpt",
+      "description": "Claude Opus 5.6 via NanoGPT (anthropic/claude-opus-5.6).",
+      "descriptionI18n": {
+        "ko": "Claude Opus 5.6 (NanoGPT, anthropic/claude-opus-5.6)."
+      },
+      "tags": [
+        "nanogpt",
+        "claude",
+        "opus"
+      ],
+      "sortOrder": 562,
+      "modelId": "anthropic/claude-opus-5.6",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://nano-gpt.com/api/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning_effort"
+          },
+          "enum": [
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ]
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": [
+          {
+            "key": "frequency_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 4
+          },
+          {
+            "key": "presence_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 5
+          },
+          {
+            "key": "seed",
+            "widget": "number-input",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 7
+          }
+        ]
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools"
+      ],
+      "sourceUrls": [
+        "https://nano-gpt.com/api/v1/models?detailed=true",
+        "https://nano-gpt.com/docs"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1000000,
+        "sourceUrls": [
+          "https://nano-gpt.com/api/v1/models?detailed=true"
+        ],
+        "maxOutputTokens": 128000
+      },
+      "recommendedTokenizer": "claude",
+      "profileStatus": "current"
+    },
     "nanogpt:claude-sonnet-5": {
       "id": "nanogpt:claude-sonnet-5",
       "version": 1,
@@ -26607,6 +27602,94 @@
         },
         "sourceUrls": [
           "https://nano-gpt.com/api/v1/models"
+        ],
+        "maxOutputTokens": 128000
+      },
+      "recommendedTokenizer": "claude",
+      "profileStatus": "current"
+    },
+    "nanogpt:claude-sonnet-56": {
+      "id": "nanogpt:claude-sonnet-56",
+      "version": 1,
+      "updatedAt": 1797959579201,
+      "displayName": "Claude Sonnet 5.6",
+      "displayNameI18n": {
+        "ko": "Claude Sonnet 5.6"
+      },
+      "providerBaseId": "nanogpt",
+      "description": "Claude Sonnet 5.6 via NanoGPT (anthropic/claude-sonnet-5.6).",
+      "descriptionI18n": {
+        "ko": "Claude Sonnet 5.6 (NanoGPT, anthropic/claude-sonnet-5.6)."
+      },
+      "tags": [
+        "nanogpt",
+        "claude",
+        "sonnet"
+      ],
+      "sortOrder": 563,
+      "modelId": "anthropic/claude-sonnet-5.6",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://nano-gpt.com/api/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning_effort"
+          },
+          "enum": [
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ]
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": []
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "tools"
+      ],
+      "sourceUrls": [
+        "https://nano-gpt.com/api/v1/models?detailed=true",
+        "https://nano-gpt.com/docs"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1000000,
+        "sourceUrls": [
+          "https://nano-gpt.com/api/v1/models?detailed=true"
         ],
         "maxOutputTokens": 128000
       },
@@ -42351,6 +43434,160 @@
       "recommendedTokenizer": "claude",
       "profileStatus": "current"
     },
+    "openrouter:claude-opus-56": {
+      "id": "openrouter:claude-opus-56",
+      "version": 1,
+      "updatedAt": 1797959579201,
+      "displayName": "Claude Opus 5.6",
+      "displayNameI18n": {
+        "ko": "Claude Opus 5.6"
+      },
+      "providerBaseId": "openrouter",
+      "description": "Claude Opus 5.6 via OpenRouter (anthropic/claude-opus-5.6).",
+      "descriptionI18n": {
+        "ko": "Claude Opus 5.6 (OpenRouter, anthropic/claude-opus-5.6)."
+      },
+      "tags": [
+        "openrouter",
+        "claude",
+        "opus"
+      ],
+      "sortOrder": 566,
+      "modelId": "anthropic/claude-opus-5.6",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://openrouter.ai/api/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning.effort"
+          },
+          "enum": [
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ]
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": [
+          {
+            "key": "temperature",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 1
+          },
+          {
+            "key": "top_p",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 3
+          },
+          {
+            "key": "top_k",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 4
+          },
+          {
+            "key": "min_p",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 5
+          },
+          {
+            "key": "top_a",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 6
+          },
+          {
+            "key": "frequency_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 7
+          },
+          {
+            "key": "presence_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 8
+          },
+          {
+            "key": "repetition_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 9
+          },
+          {
+            "key": "seed",
+            "widget": "number-input",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 11
+          }
+        ]
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://openrouter.ai/api/v1/models",
+        "https://openrouter.ai/docs"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1000000,
+        "sourceUrls": [
+          "https://openrouter.ai/api/v1/models"
+        ],
+        "maxOutputTokens": 128000
+      },
+      "recommendedTokenizer": "claude",
+      "profileStatus": "current"
+    },
     "openrouter:claude-sonnet-46": {
       "id": "openrouter:claude-sonnet-46",
       "version": 1,
@@ -42499,6 +43736,160 @@
       "uiSchema": {
         "groups": [],
         "fields": []
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://openrouter.ai/api/v1/models",
+        "https://openrouter.ai/docs"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1000000,
+        "sourceUrls": [
+          "https://openrouter.ai/api/v1/models"
+        ],
+        "maxOutputTokens": 128000
+      },
+      "recommendedTokenizer": "claude",
+      "profileStatus": "current"
+    },
+    "openrouter:claude-sonnet-56": {
+      "id": "openrouter:claude-sonnet-56",
+      "version": 1,
+      "updatedAt": 1797959579201,
+      "displayName": "Claude Sonnet 5.6",
+      "displayNameI18n": {
+        "ko": "Claude Sonnet 5.6"
+      },
+      "providerBaseId": "openrouter",
+      "description": "Claude Sonnet 5.6 via OpenRouter (anthropic/claude-sonnet-5.6).",
+      "descriptionI18n": {
+        "ko": "Claude Sonnet 5.6 (OpenRouter, anthropic/claude-sonnet-5.6)."
+      },
+      "tags": [
+        "openrouter",
+        "claude",
+        "sonnet"
+      ],
+      "sortOrder": 567,
+      "modelId": "anthropic/claude-sonnet-5.6",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://openrouter.ai/api/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning.effort"
+          },
+          "enum": [
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ]
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": [
+          {
+            "key": "temperature",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 1
+          },
+          {
+            "key": "top_p",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 3
+          },
+          {
+            "key": "top_k",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 4
+          },
+          {
+            "key": "min_p",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 5
+          },
+          {
+            "key": "top_a",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 6
+          },
+          {
+            "key": "frequency_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 7
+          },
+          {
+            "key": "presence_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 8
+          },
+          {
+            "key": "repetition_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 9
+          },
+          {
+            "key": "seed",
+            "widget": "number-input",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 11
+          }
+        ]
       },
       "capabilities": [
         "streaming",
@@ -47289,6 +48680,132 @@
       "recommendedTokenizer": "claude",
       "profileStatus": "current"
     },
+    "vercel:claude-opus-56": {
+      "id": "vercel:claude-opus-56",
+      "version": 1,
+      "updatedAt": 1797959579201,
+      "displayName": "Claude Opus 5.6",
+      "displayNameI18n": {
+        "ko": "Claude Opus 5.6"
+      },
+      "providerBaseId": "vercel",
+      "description": "Claude Opus 5.6 via Vercel AI Gateway (anthropic/claude-opus-5.6).",
+      "descriptionI18n": {
+        "ko": "Claude Opus 5.6 (Vercel AI Gateway, anthropic/claude-opus-5.6)."
+      },
+      "tags": [
+        "vercel",
+        "claude",
+        "opus"
+      ],
+      "sortOrder": 604,
+      "modelId": "anthropic/claude-opus-5.6",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://ai-gateway.vercel.sh/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning.effort"
+          },
+          "enum": [
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ]
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": [
+          {
+            "key": "temperature",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 1
+          },
+          {
+            "key": "top_p",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 3
+          },
+          {
+            "key": "frequency_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 4
+          },
+          {
+            "key": "presence_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 5
+          },
+          {
+            "key": "seed",
+            "widget": "number-input",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 7
+          }
+        ]
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://ai-gateway.vercel.sh/v1/models",
+        "https://vercel.com/docs/ai-gateway"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1000000,
+        "sourceUrls": [
+          "https://ai-gateway.vercel.sh/v1/models"
+        ],
+        "maxOutputTokens": 128000
+      },
+      "recommendedTokenizer": "claude",
+      "profileStatus": "current"
+    },
     "vercel:claude-sonnet-46": {
       "id": "vercel:claude-sonnet-46",
       "version": 1,
@@ -47437,6 +48954,132 @@
       "uiSchema": {
         "groups": [],
         "fields": []
+      },
+      "capabilities": [
+        "streaming",
+        "reasoning",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sourceUrls": [
+        "https://ai-gateway.vercel.sh/v1/models",
+        "https://vercel.com/docs/ai-gateway"
+      ],
+      "limits": {
+        "known": true,
+        "contextWindowTokens": 1000000,
+        "sourceUrls": [
+          "https://ai-gateway.vercel.sh/v1/models"
+        ],
+        "maxOutputTokens": 128000
+      },
+      "recommendedTokenizer": "claude",
+      "profileStatus": "current"
+    },
+    "vercel:claude-sonnet-56": {
+      "id": "vercel:claude-sonnet-56",
+      "version": 1,
+      "updatedAt": 1797959579201,
+      "displayName": "Claude Sonnet 5.6",
+      "displayNameI18n": {
+        "ko": "Claude Sonnet 5.6"
+      },
+      "providerBaseId": "vercel",
+      "description": "Claude Sonnet 5.6 via Vercel AI Gateway (anthropic/claude-sonnet-5.6).",
+      "descriptionI18n": {
+        "ko": "Claude Sonnet 5.6 (Vercel AI Gateway, anthropic/claude-sonnet-5.6)."
+      },
+      "tags": [
+        "vercel",
+        "claude",
+        "sonnet"
+      ],
+      "sortOrder": 605,
+      "modelId": "anthropic/claude-sonnet-5.6",
+      "endpoint": {
+        "kind": "static",
+        "url": "https://ai-gateway.vercel.sh/v1/chat/completions"
+      },
+      "auth": {
+        "kind": "bearer",
+        "fields": [
+          "apiKey"
+        ]
+      },
+      "defaults": {},
+      "schema": [
+        {
+          "key": "reasoning_effort",
+          "type": "string",
+          "label": "Reasoning Effort",
+          "mapsTo": {
+            "target": "body",
+            "path": "reasoning.effort"
+          },
+          "enum": [
+            {
+              "value": "low",
+              "label": "Low"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            },
+            {
+              "value": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "value": "max",
+              "label": "Max"
+            }
+          ]
+        }
+      ],
+      "uiSchema": {
+        "groups": [],
+        "fields": [
+          {
+            "key": "temperature",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 1
+          },
+          {
+            "key": "top_p",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 3
+          },
+          {
+            "key": "frequency_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 4
+          },
+          {
+            "key": "presence_penalty",
+            "widget": "slider",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 5
+          },
+          {
+            "key": "seed",
+            "widget": "number-input",
+            "visibility": "hidden",
+            "group": "generation",
+            "order": 7
+          }
+        ]
       },
       "capabilities": [
         "streaming",
@@ -53054,7 +54697,7 @@
     }
   },
   "baseProviderHashes": {
-    "anthropic-compatible": "383b397cc23dac35e7f1221ec571784fec31245b82e32d37e9bc21a3216bc6cf",
+    "anthropic-compatible": "38541fa3302a4939a555f299d110cbae85ae78e23e509f0355b1b72ff5d81af2",
     "anthropic": "52268f92498a8d181d78098077eb1f34ca38e47457515bfeeac25963a60d77c2",
     "bedrock-anthropic": "22d0cec5c0f0d38d2adb436ab91298062b980fa867bdcfcacbdb11ed1df161f7",
     "bedrock": "30d85601a597e964b00f09c8972b4a7654e28afe32891a49039830b1f1bc4b2a",
@@ -53091,13 +54734,15 @@
     "anthropic:opus-48": "932c0578592bc8951eb44588f0f6df1732e4b697755c104532ef8af150401994",
     "anthropic:opus-5": "1c20200b31d8b5c91e51e252ea1229768288b0d0ae45623992a163243adc39a3",
     "anthropic:opus-55": "979067e52774e5468a0d39d76207eab877bbb636c832b473b47d94ff93f829a0",
+    "anthropic:opus-56": "544945d60701f25e3ebd4773522ea0dea622051a081ebf89b46d24b1a7da5ce9",
     "anthropic:sonnet-4": "f5cecf916be7c435b754528b370e30b90ce491d8f069b011b7b4037151f2072d",
     "anthropic:sonnet-45": "0ae3ee0fc3e9edc7932b77f76f9831f83f49072dc73a0c48d46a2e82fa6ce420",
     "anthropic:sonnet-46": "619d57b44a4144274c892436461f8de3441ea33b622c1caac9fce7d797bb3c65",
     "anthropic:sonnet-5": "aa0b0eb7416b8db99cce758d778cb41a49c005e4ce65112add34c4a6c00bb8ea",
     "anthropic:sonnet-55": "effb9aee69ee53088efce66d397a88391f5b49c1daace442f67c68bb2fb90577",
-    "anthropic-compatible:custom-noauth": "f583a85c0ddf30f54659f6021224a33239c16c0d9318922b181b13c9419f1881",
-    "anthropic-compatible:custom": "b72b306b27f1c51bf429ccd702f73e6ee7cd32165e0a6a97f9e6a11e12a608c9",
+    "anthropic:sonnet-56": "ef1ef9deeb5c7ba5c787c7ffeab8db461375cca1537acdec90fec5ae1dea3630",
+    "anthropic-compatible:custom-noauth": "47edf695d9452607e2c934ede167da56237aa07a49b7f16c4d958e3f6e4de9e1",
+    "anthropic-compatible:custom": "f1f10894ef891d7ca471a78382f909b06cb01e3487f439f87a53ba2bbb6469f7",
     "bedrock:openai-compatible": "e4317519ab87ec59c35173a7d4c242f0753ac9ffaf0ed54aad626cb6bb57fed1",
     "bedrock-anthropic:custom": "ef25ec3740f6192ff3df710307c9dd182aa71e44fbf8a7210e6d1f0415ef14fd",
     "cerebras:gemma-4-31b": "fee66b5484f0e348bd3b2de8c446745edf6e6e100ba232b3d6143bfb009b1d31",
@@ -53164,8 +54809,10 @@
     "llmgateway:claude-opus-48": "8e6b426849d9557d5a6fb4203a83ea7266dc7434a1de422ee663781a1842fc3d",
     "llmgateway:claude-opus-5": "79b24f6cdc94e994ad7c373822ae6647fe6976b4b728d3a10280d7145070c803",
     "llmgateway:claude-opus-55": "1048ff0c8b57453171484c085b069f9a10b5ba4a60f48af219ca9d5c47fb1b06",
+    "llmgateway:claude-opus-56": "80c2405c548db588083e7cde85461fc58ef3ee2ec08cc91a9a3f2f807acb0bbf",
     "llmgateway:claude-sonnet-5": "5908b6f92b07dc0874092a843d65c390a284f162e9f5387917f7d58907cc76a4",
     "llmgateway:claude-sonnet-55": "f14517a066e90bc85b1221c6649191a5c5fe2fb26fde75f20edc89e5bbe3c612",
+    "llmgateway:claude-sonnet-56": "dad9daa29e72edd34587ef76c605ee19c0ae09acba64369ed5bcc62f2e427049",
     "llmgateway:deepseek-v4-pro": "3424cae82e48f1dc4c3e11e3f2321cf1175598cbf0b155c0d76ac172e5d16561",
     "llmgateway:gemini-35-flash-lite": "0a8d2fd2bd5381748e56a7baa8e16473c04bbc7ad57cb5f0f6708bc4166837fd",
     "llmgateway:gemini-35-flash": "3b5c04a99f6f81eb0f56cd37e83eb1ce616a1add2a5f4ced618b863ac36fc829",
@@ -53205,8 +54852,10 @@
     "nanogpt:claude-fable-52": "4fe8b02e57c770dfa973cc596a8b2b7ad11c4f3c943b0a75072c1294648b4d7e",
     "nanogpt:claude-haiku-55": "810bec427fe518a4796da75ad9e8967d7962dd851b359d49d763d1c74b2dddd6",
     "nanogpt:claude-opus-55": "fe291b629cfeebeddb167aa1b8f1e575a8a8c0aeade26b1d8130ed1bf2023367",
+    "nanogpt:claude-opus-56": "5b627234a4be199064ec4c5e2ee6fd11903f171b25b891954724e246746ec1e9",
     "nanogpt:claude-sonnet-5": "4b440d0b2a40a7018dcd474cab4f9de8c3fa79396e373f8eacab34e352ae50e3",
     "nanogpt:claude-sonnet-55": "c38dd0ea97c6b7a6d18d7a08bf80a7cf783196bb8b11235785b0632f1706a871",
+    "nanogpt:claude-sonnet-56": "3e91f300050c51065534d54a5c64d033b6d7f9ca87e458b794ab2d072b3e370e",
     "nanogpt:deepseek-v4-flash": "362aaf28e8b73dac9c06753fa1bb0f74569ad50c2d8592801e37f54c7d3948be",
     "nanogpt:deepseek-v4-pro": "68fa5c4d735ca8cd60aaf17526f06024bdcd695bd2126261605eb01cbbf1af44",
     "nanogpt:deepseek-v41-flash": "f092e56982fd9b9d40fac51cab403860854bfb553c4fafda1bc32264c261787f",
@@ -53317,9 +54966,11 @@
     "openrouter:claude-opus-48": "0c47f98b04fad721eae43528433bf2d46a960dbcdee7fd45f6fc8f186f192c03",
     "openrouter:claude-opus-5": "495acf4501c42eb3445131d644daf0f17249bbef5de68efad7e4400a073ccf4e",
     "openrouter:claude-opus-55": "63a273e091d15e1e39e02f5fc58e4b0650de4c5591a57c6e967a13b333f43c9b",
+    "openrouter:claude-opus-56": "fe731aa393b6e04674749f5e007a00f8047fb6934961ea831b1678c027f0b768",
     "openrouter:claude-sonnet-46": "1f0ca08b48f85038ddb6c450603f824735262fd337ad9bbe9209fea57d249e4c",
     "openrouter:claude-sonnet-5": "b9b450ba52ddc6ed5632d7e7d9473c87f236515978dd9900de6432c1a27d4eed",
     "openrouter:claude-sonnet-55": "03b22e5ded17cfbcfc08a2df519c6b11a823a6d7549afcf3f71a32f5e1b176f0",
+    "openrouter:claude-sonnet-56": "6481999b0367565b0415df842781147b2be2970b6d65ed4e96149d12053cc720",
     "openrouter:deepseek-v4-flash": "c5d25fd09b0fb3c4bae9f50e5c7ec64e86c7a9c4218d9a5b1568a0da11000934",
     "openrouter:deepseek-v4-pro": "fdddb173e743fadae2c15711ba3c35534b8c3f851280bd4e32255f4c556adab1",
     "openrouter:deepseek-v41-flash": "fd9a3da0b226b652500a5b3ee21346fc11da581f5519545ceedd60ee6ba53d09",
@@ -53393,9 +55044,11 @@
     "vercel:claude-opus-48": "aca9e7b7d12a1806fa53812d5dfb11ba21cf4fd7d65a660119b7d28f294329f4",
     "vercel:claude-opus-5": "8804fbbdbc5a65fdf4c0e50a0600d0cdbc4ea1c67a6f6ebaaa8d5353486352b6",
     "vercel:claude-opus-55": "f5edbb53a12ed5cc4af40d5fa8d6b60b98f84f92143958cc46d72123f63995a4",
+    "vercel:claude-opus-56": "3c65a49b17ee96a58f85cacf4274695d10a6dbea0e1c39da62e1b6ea963157e2",
     "vercel:claude-sonnet-46": "b71bf8eb5567150bbeaa8d6d1eef23be8d8b3715ee097d3fb434738ee08918b3",
     "vercel:claude-sonnet-5": "4d6e95f1fa91cb1c87ec901078e0fdbe12bf63f62f8cff8eb8d16ef60f0e0bc7",
     "vercel:claude-sonnet-55": "65ac8dc8b393cba586a3a1d9d4d58737f485226949480fbfc8fdfdef39f75185",
+    "vercel:claude-sonnet-56": "19b4aebe7292e01ad4a4c01b74b1cabdc18185940e82bf4b9609ecbdb07f4b0e",
     "vercel:deepseek-v4-flash": "80e766aea5e808d5263b52cca2daf2964165b1f646e8015037303e28c01f3c87",
     "vercel:deepseek-v4-pro": "1a4a785b24194353cdf537264c55340a0cf5c197b425c1959b24c02f31b3b13e",
     "vercel:deepseek-v41-flash": "59b7f7549f607c98a91eea22f92b0549f207a45a827bc9e2d2a284e7a7f276c3",

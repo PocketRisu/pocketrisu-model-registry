@@ -1,11 +1,11 @@
 {
   "schemaVersion": 4,
-  "hash": "94c01b6a8693765100a6579ced300684d9f2ec90451c405e7a6f894f6289a384",
+  "hash": "f8f97e721833998a64cce98ffe4d602f27d0729d2edc0ed551b07a8c15142f42",
   "baseProviders": [
     {
       "id": "anthropic-compatible",
       "url": "base-providers/anthropic-compatible.json",
-      "hash": "383b397cc23dac35e7f1221ec571784fec31245b82e32d37e9bc21a3216bc6cf"
+      "hash": "38541fa3302a4939a555f299d110cbae85ae78e23e509f0355b1b72ff5d81af2"
     },
     {
       "id": "anthropic",
@@ -180,6 +180,11 @@
       "hash": "979067e52774e5468a0d39d76207eab877bbb636c832b473b47d94ff93f829a0"
     },
     {
+      "id": "anthropic:opus-56",
+      "url": "profiles/anthropic/opus-56.json",
+      "hash": "544945d60701f25e3ebd4773522ea0dea622051a081ebf89b46d24b1a7da5ce9"
+    },
+    {
       "id": "anthropic:sonnet-4",
       "url": "profiles/anthropic/sonnet-4.json",
       "hash": "f5cecf916be7c435b754528b370e30b90ce491d8f069b011b7b4037151f2072d"
@@ -205,14 +210,19 @@
       "hash": "effb9aee69ee53088efce66d397a88391f5b49c1daace442f67c68bb2fb90577"
     },
     {
+      "id": "anthropic:sonnet-56",
+      "url": "profiles/anthropic/sonnet-56.json",
+      "hash": "ef1ef9deeb5c7ba5c787c7ffeab8db461375cca1537acdec90fec5ae1dea3630"
+    },
+    {
       "id": "anthropic-compatible:custom-noauth",
       "url": "profiles/anthropic-compatible/custom-noauth.json",
-      "hash": "f583a85c0ddf30f54659f6021224a33239c16c0d9318922b181b13c9419f1881"
+      "hash": "47edf695d9452607e2c934ede167da56237aa07a49b7f16c4d958e3f6e4de9e1"
     },
     {
       "id": "anthropic-compatible:custom",
       "url": "profiles/anthropic-compatible/custom.json",
-      "hash": "b72b306b27f1c51bf429ccd702f73e6ee7cd32165e0a6a97f9e6a11e12a608c9"
+      "hash": "f1f10894ef891d7ca471a78382f909b06cb01e3487f439f87a53ba2bbb6469f7"
     },
     {
       "id": "bedrock:openai-compatible",
@@ -545,6 +555,11 @@
       "hash": "1048ff0c8b57453171484c085b069f9a10b5ba4a60f48af219ca9d5c47fb1b06"
     },
     {
+      "id": "llmgateway:claude-opus-56",
+      "url": "profiles/llmgateway/claude-opus-56.json",
+      "hash": "80c2405c548db588083e7cde85461fc58ef3ee2ec08cc91a9a3f2f807acb0bbf"
+    },
+    {
       "id": "llmgateway:claude-sonnet-5",
       "url": "profiles/llmgateway/claude-sonnet-5.json",
       "hash": "5908b6f92b07dc0874092a843d65c390a284f162e9f5387917f7d58907cc76a4"
@@ -553,6 +568,11 @@
       "id": "llmgateway:claude-sonnet-55",
       "url": "profiles/llmgateway/claude-sonnet-55.json",
       "hash": "f14517a066e90bc85b1221c6649191a5c5fe2fb26fde75f20edc89e5bbe3c612"
+    },
+    {
+      "id": "llmgateway:claude-sonnet-56",
+      "url": "profiles/llmgateway/claude-sonnet-56.json",
+      "hash": "dad9daa29e72edd34587ef76c605ee19c0ae09acba64369ed5bcc62f2e427049"
     },
     {
       "id": "llmgateway:deepseek-v4-pro",
@@ -750,6 +770,11 @@
       "hash": "fe291b629cfeebeddb167aa1b8f1e575a8a8c0aeade26b1d8130ed1bf2023367"
     },
     {
+      "id": "nanogpt:claude-opus-56",
+      "url": "profiles/nanogpt/claude-opus-56.json",
+      "hash": "5b627234a4be199064ec4c5e2ee6fd11903f171b25b891954724e246746ec1e9"
+    },
+    {
       "id": "nanogpt:claude-sonnet-5",
       "url": "profiles/nanogpt/claude-sonnet-5.json",
       "hash": "4b440d0b2a40a7018dcd474cab4f9de8c3fa79396e373f8eacab34e352ae50e3"
@@ -758,6 +783,11 @@
       "id": "nanogpt:claude-sonnet-55",
       "url": "profiles/nanogpt/claude-sonnet-55.json",
       "hash": "c38dd0ea97c6b7a6d18d7a08bf80a7cf783196bb8b11235785b0632f1706a871"
+    },
+    {
+      "id": "nanogpt:claude-sonnet-56",
+      "url": "profiles/nanogpt/claude-sonnet-56.json",
+      "hash": "3e91f300050c51065534d54a5c64d033b6d7f9ca87e458b794ab2d072b3e370e"
     },
     {
       "id": "nanogpt:deepseek-v4-flash",
@@ -1310,6 +1340,11 @@
       "hash": "63a273e091d15e1e39e02f5fc58e4b0650de4c5591a57c6e967a13b333f43c9b"
     },
     {
+      "id": "openrouter:claude-opus-56",
+      "url": "profiles/openrouter/claude-opus-56.json",
+      "hash": "fe731aa393b6e04674749f5e007a00f8047fb6934961ea831b1678c027f0b768"
+    },
+    {
       "id": "openrouter:claude-sonnet-46",
       "url": "profiles/openrouter/claude-sonnet-46.json",
       "hash": "1f0ca08b48f85038ddb6c450603f824735262fd337ad9bbe9209fea57d249e4c"
@@ -1323,6 +1358,11 @@
       "id": "openrouter:claude-sonnet-55",
       "url": "profiles/openrouter/claude-sonnet-55.json",
       "hash": "03b22e5ded17cfbcfc08a2df519c6b11a823a6d7549afcf3f71a32f5e1b176f0"
+    },
+    {
+      "id": "openrouter:claude-sonnet-56",
+      "url": "profiles/openrouter/claude-sonnet-56.json",
+      "hash": "6481999b0367565b0415df842781147b2be2970b6d65ed4e96149d12053cc720"
     },
     {
       "id": "openrouter:deepseek-v4-flash",
@@ -1690,6 +1730,11 @@
       "hash": "f5edbb53a12ed5cc4af40d5fa8d6b60b98f84f92143958cc46d72123f63995a4"
     },
     {
+      "id": "vercel:claude-opus-56",
+      "url": "profiles/vercel/claude-opus-56.json",
+      "hash": "3c65a49b17ee96a58f85cacf4274695d10a6dbea0e1c39da62e1b6ea963157e2"
+    },
+    {
       "id": "vercel:claude-sonnet-46",
       "url": "profiles/vercel/claude-sonnet-46.json",
       "hash": "b71bf8eb5567150bbeaa8d6d1eef23be8d8b3715ee097d3fb434738ee08918b3"
@@ -1703,6 +1748,11 @@
       "id": "vercel:claude-sonnet-55",
       "url": "profiles/vercel/claude-sonnet-55.json",
       "hash": "65ac8dc8b393cba586a3a1d9d4d58737f485226949480fbfc8fdfdef39f75185"
+    },
+    {
+      "id": "vercel:claude-sonnet-56",
+      "url": "profiles/vercel/claude-sonnet-56.json",
+      "hash": "19b4aebe7292e01ad4a4c01b74b1cabdc18185940e82bf4b9609ecbdb07f4b0e"
     },
     {
       "id": "vercel:deepseek-v4-flash",
